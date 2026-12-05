@@ -26,6 +26,7 @@ This builds `site/index.html` (about 20 seconds) and opens it in your browser. T
 - `run_all.py`: builds all four maps and the tabbed site.
 - `sovereign_debt_map.py`, `ww2_extraction_map.py`, `wars_map.py`, `scorecard_map.py`: one script per map.
 - `i18n*.py`: page text in Portuguese, Spanish and Basque. Country names come from the Unicode CLDR via Babel.
+- `conflict_test.py`, `conflict_results.json`: a one-off test of whether the scorecard flagged countries before a new armed conflict began (2000-2023). It downloads the UCDP/PRIO Armed Conflict Dataset on its first run; that file is not stored here. Result: no better than a coin flip (AUROC 0.50), while income per person alone scored 0.75.
 - `load_allianz.py`, `README_allianz.md`: optional Allianz Trade country ratings. These are not included here (personal-use terms); see `README_allianz.md`.
 
 ## Data and licences
@@ -40,6 +41,7 @@ The licence status below is copied from the workbook's `sources` sheet. Several 
 | Jorda-Schularick-Taylor Macrohistory Database (R6) | Stated as CC BY-NC-SA 4.0 on macrohistory.net; not yet verified |
 | Scherner and White (eds.), *Paying for Hitler's War* (Cambridge UP, 2016) | (c) the authors and Cambridge UP; figures transcribed for research, with page and table cited; **not confirmed for redistribution** |
 | Broadberry and Harrison (eds.), *The Economics of World War I* (Cambridge UP, 2005) | (c) the authors and Cambridge UP; figures cited with table and page; redistribution not confirmed |
+| UCDP/PRIO Armed Conflict Dataset v26.1, Uppsala Conflict Data Program (used by `conflict_test.py` only, downloaded at run time) | CC BY 4.0, as stated on ucdp.uu.se/downloads; cite Davies, Pettersson and Öberg (2026), *Journal of Peace Research*, and Gleditsch et al. (2002), *Journal of Peace Research* 39(5) |
 | Other sources (Correlates of War, 1914-1918-online, Hansard, FRUS, Wikipedia and others) | See the `sources` sheet, row by row |
 
 If you hold rights in any of this data and want it changed or removed, please open an issue.

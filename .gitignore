@@ -6,3 +6,5 @@ site/
 __pycache__/
 .claude/
 .DS_Store
+downloads_ucdp/
+drafts/

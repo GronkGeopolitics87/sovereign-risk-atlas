@@ -1,0 +1,257 @@
+{
+ "unmapped_codes": [],
+ "score_years": [
+  2000,
+  2023
+ ],
+ "ucdp_version": "26.1",
+ "note": "Outcome B (conflict located in the country) gave identical results: in UCDP the primary government side is always a location country, so only outcome A is kept.",
+ "A_government_party": {
+  "composite": {
+   "auc": 0.49808125839053674,
+   "lo": 0.4201860542614856,
+   "hi": 0.5727169827396846,
+   "onsets": 176,
+   "rows": 3765,
+   "countries": 184
+  },
+  "income_poorer": {
+   "auc": 0.7480672569081214,
+   "lo": 0.6772846502257532,
+   "hi": 0.8153945580312467,
+   "onsets": 176,
+   "rows": 3739,
+   "countries": 184
+  },
+  "indicators": {
+   "Government gross debt / GDP": {
+    "auc": 0.4587792310741181,
+    "lo": 0.3734422275352134,
+    "hi": 0.5441868868760352,
+    "onsets": 174,
+    "rows": 3654,
+    "countries": 182
+   },
+   "Net interest / government revenue": {
+    "auc": 0.534717135382603,
+    "lo": 0.45971889611068906,
+    "hi": 0.5992950608144826,
+    "onsets": 176,
+    "rows": 3651,
+    "countries": 180
+   },
+   "Primary balance / GDP (negative = deficit)": {
+    "auc": 0.5469408219783649,
+    "lo": 0.49195259219489196,
+    "hi": 0.6011715954811945,
+    "onsets": 176,
+    "rows": 3672,
+    "countries": 181
+   },
+   "Current account / GDP (negative = deficit)": {
+    "auc": 0.5257516233766234,
+    "lo": 0.4535930068002328,
+    "hi": 0.602904836387847,
+    "onsets": 176,
+    "rows": 3676,
+    "countries": 184
+   },
+   "Reserves / GDP": {
+    "auc": 0.591207590710463,
+    "lo": 0.5091719243109074,
+    "hi": 0.6652143442284519,
+    "onsets": 146,
+    "rows": 3494,
+    "countries": 169
+   },
+   "Reserves / total external debt": {
+    "auc": 0.531925469004894,
+    "lo": 0.44260949032356905,
+    "hi": 0.635232986705019,
+    "onsets": 128,
+    "rows": 1967,
+    "countries": 102
+   },
+   "External debt / GNI": {
+    "auc": 0.41708113738014957,
+    "lo": 0.34105417719997205,
+    "hi": 0.49750614240643903,
+    "onsets": 153,
+    "rows": 2136,
+    "countries": 113
+   },
+   "Short-term share of external debt": {
+    "auc": 0.49060272197018795,
+    "lo": 0.36465132218376206,
+    "hi": 0.6255963035915599,
+    "onsets": 41,
+    "rows": 1584,
+    "countries": 109
+   },
+   "Inflation (average CPI)": {
+    "auc": 0.5913116392148876,
+    "lo": 0.5146195739070004,
+    "hi": 0.6632881648874591,
+    "onsets": 176,
+    "rows": 3747,
+    "countries": 184
+   },
+   "Private debt (loans and securities) / GDP": {
+    "auc": 0.2933444461808269,
+    "lo": 0.21910742011375262,
+    "hi": 0.3693307397483886,
+    "onsets": 158,
+    "rows": 3074,
+    "countries": 153
+   }
+  },
+  "within_income_fifths": {
+   "score": 0.4948954497339848,
+   "priv": 0.471560099825328,
+   "infl": 0.5189507644762235,
+   "res": 0.5930179808166162
+  },
+  "by_fifth": [
+   {
+    "fifth": 1,
+    "rate_pct": 5.577689243027888,
+    "onsets": 42,
+    "rows": 753
+   },
+   {
+    "fifth": 2,
+    "rate_pct": 4.382470119521913,
+    "onsets": 33,
+    "rows": 753
+   },
+   {
+    "fifth": 3,
+    "rate_pct": 4.116865869853918,
+    "onsets": 31,
+    "rows": 753
+   },
+   {
+    "fifth": 4,
+    "rate_pct": 4.382470119521913,
+    "onsets": 33,
+    "rows": 753
+   },
+   {
+    "fifth": 5,
+    "rate_pct": 4.913678618857902,
+    "onsets": 37,
+    "rows": 753
+   }
+  ],
+  "base_rate_pct": 4.674634794156707,
+  "examples_top": [
+   [
+    "ERI",
+    2007,
+    83.0
+   ],
+   [
+    "ERI",
+    2006,
+    81.4
+   ],
+   [
+    "GBR",
+    2023,
+    77.4
+   ],
+   [
+    "USA",
+    2023,
+    75.1
+   ],
+   [
+    "ERI",
+    2002,
+    74.7
+   ],
+   [
+    "MOZ",
+    2015,
+    74.4
+   ],
+   [
+    "BDI",
+    2007,
+    74.2
+   ],
+   [
+    "USA",
+    2018,
+    73.7
+   ],
+   [
+    "ERI",
+    2001,
+    73.0
+   ],
+   [
+    "GBR",
+    2022,
+    72.9
+   ]
+  ],
+  "examples_low": [
+   [
+    "LBY",
+    2010,
+    10.4
+   ],
+   [
+    "LBY",
+    2012,
+    14.6
+   ],
+   [
+    "NER",
+    2006,
+    17.5
+   ],
+   [
+    "AZE",
+    2013,
+    18.8
+   ],
+   [
+    "MLI",
+    2006,
+    20.7
+   ],
+   [
+    "AZE",
+    2011,
+    20.9
+   ],
+   [
+    "LBY",
+    2009,
+    23.9
+   ],
+   [
+    "AZE",
+    2010,
+    24.1
+   ],
+   [
+    "NGA",
+    2008,
+    27.9
+   ],
+   [
+    "RUS",
+    2021,
+    28.8
+   ]
+  ],
+  "onset_episodes_by_type": {
+   "intrastate": 161,
+   "internationalised intrastate": 48,
+   "interstate": 17
+  }
+ }
+}
