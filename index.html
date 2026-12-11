@@ -113,4 +113,28 @@ window.addEventListener('message', function(e){
 });
 initLang();
 var start = location.hash.slice(1).split('/'); if(start[1]) PENDING = start[1]; start = start[0]; if(!MAPS.some(function(m){return m.key===start;})) start = MAPS[0].key; show(start);
-</script><script>window.goatcounter={no_onload:true};(function(){var last="";setInterval(function(){var p="/"+location.hash.slice(1);if(p!==last&&window.goatcounter&&goatcounter.count){last=p;goatcounter.count({path:p,title:p});}},1500);})();</script><script data-goatcounter="https://sovereignriskatlas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
+</script><style>
+#ac-b{position:fixed;inset-inline-end:18px;bottom:18px;z-index:50;border:0;border-radius:24px;background:#b4552f;color:#fff;font:600 15px system-ui,sans-serif;padding:12px 18px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#ac{position:fixed;inset-inline-end:14px;bottom:14px;z-index:60;width:350px;max-width:calc(100vw - 28px);max-height:calc(100vh - 28px);overflow:auto;box-sizing:border-box;background:#fff;color:#14202e;border-radius:14px;padding:16px;box-shadow:0 8px 40px rgba(0,0,0,.35);font:14px/1.45 system-ui,sans-serif;display:none}
+#ac.on{display:block}#ac h2{font-size:17px;margin:0 30px 6px 0}#ac p{margin:0 0 10px;color:#4d5966}#ac textarea{width:100%;box-sizing:border-box;height:84px;font:16px/1.35 system-ui,sans-serif;border:1px solid #9aa7b6;border-radius:8px;padding:8px 10px;resize:vertical}
+#ac-go{display:block;width:100%;margin-top:8px;border:0;border-radius:8px;background:#b4552f;color:#fff;font:600 15px system-ui,sans-serif;padding:11px;cursor:pointer}#ac-x{position:absolute;top:8px;inset-inline-end:10px;border:0;background:none;font-size:22px;cursor:pointer;color:inherit;padding:4px 8px}#ac-e{display:block;margin-top:12px;color:#1a5fb4}#ac small{display:block;margin-top:8px;color:#4d5966;font-size:12.5px}
+</style>
+<button id="ac-b">✦ Ask Claude</button>
+<section id="ac" aria-label="Ask Claude"><button id="ac-x" aria-label="Close">×</button><h2>Ask Claude</h2><p>Ask about what's on screen. Claude opens in a new tab, and you sign in with <b>your own account</b>.</p><form id="ac-f"><textarea id="ac-t" required maxlength="1000" placeholder="What should I know about this country?" aria-label="Your question"></textarea><button id="ac-go">Open in Claude ↗</button></form><small id="ac-n">Claude is an AI and can make mistakes.</small></section>
+<script>
+(function(){
+// Nothing is sent from this site: the button opens claude.ai, where the visitor signs in and uses their own account.
+var E=function(i){return document.getElementById(i);}, p=E('ac');
+E('ac-b').onclick=function(){ p.classList.add('on'); E('ac-b').style.display='none'; E('ac-t').focus(); };
+function shut(){ p.classList.remove('on'); E('ac-b').style.display=''; E('ac-b').focus(); }
+E('ac-x').onclick=shut; p.onkeydown=function(e){ if(e.key==='Escape') shut(); };
+E('ac-f').onsubmit=function(e){ e.preventDefault(); var t='';
+  try{ t=fr.contentDocument.body.innerText.replace(/\s*\n\s*/g,'\n').replace(/[ \t]+/g,' ').slice(0,3500); }catch(x){}
+  var q=E('ac-t').value.trim()+'\n\n---\nI am looking at the Sovereign Risk Atlas, page "'+sel.options[sel.selectedIndex].textContent+'": '+location.href.split('?')[0].split('#')[0]+location.hash+'\nUse the page text below where it helps. Say which facts come from it and which are your own knowledge.\n\n'+t;
+  try{ navigator.clipboard.writeText(q).catch(function(){}); }catch(x){}
+  window.open('https://claude.ai/new?q='+encodeURIComponent(q),'_blank','noopener');
+  E('ac-n').textContent='Claude opened in a new tab. If its box is empty, paste: your question is already copied.';
+  if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'ask-claude',title:'Ask Claude button',event:true}); };
+})();
+</script>
+<script>window.goatcounter={no_onload:true};(function(){var last="";setInterval(function(){var p="/"+location.hash.slice(1);if(p!==last&&window.goatcounter&&goatcounter.count){last=p;goatcounter.count({path:p,title:p});}},1500);})();</script><script data-goatcounter="https://sovereignriskatlas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
