@@ -79,7 +79,7 @@ function cpBtn(iso){ return window.parent===window||!/^[A-Z]{3}$/.test(iso)?'':'
 var sel = document.getElementById('mapsel'), fr = document.getElementById('frame');
 function show(k){
   CUR = k;
-  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ fr.src = MAPS[i].file + '?v=1796993663'; } }
+  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ fr.src = MAPS[i].file + '?v=1796994182'; } }
   sel.value = k;
   try{ history.replaceState(null,'','#'+k); }catch(e){}
 }
