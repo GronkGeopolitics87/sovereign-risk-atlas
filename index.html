@@ -22,6 +22,7 @@ html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Robo
 #start .card h2{font-size:18px;margin:0}#start .card p{margin:0 0 6px;font-size:14.5px;line-height:1.45;color:#34414f;flex:1}
 #start .card button{align-self:flex-start;background:#14202e;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:600 14px system-ui,sans-serif;cursor:pointer}
 #start .more{margin-top:20px;font-size:14px;color:#5d6875}
+#start .mission{font-size:19px;font-weight:600;line-height:1.4;margin:0 0 10px}
 @media(max-width:600px){#mapsel{flex:1 1 0!important;min-width:0}}</style></head><body>
 <div id="bar"><span class="brand" id="brand"></span><select id="mapsel"></select><button id="share" type="button"></button><span id="cfind"><input id="cq" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="chits"><div id="chits" role="listbox"></div></span><a href="about.html" style="color:#cfe0f5;font-size:13px;white-space:nowrap;margin-inline-start:6px">About</a><span id="langslot"></span></div>
 <div id="start"></div><iframe id="frame" title="map"></iframe>
@@ -86,11 +87,11 @@ function initLang(){
 function cpBtn(iso){ return window.parent===window||!/^[A-Z]{3}$/.test(iso)?'':'<button onclick="window.parent.postMessage({go:\'country\',iso:\''+iso+'\'},\'*\')" style="border:0;background:#14202e;color:#fff;border-radius:6px;padding:6px 12px;margin:8px 0;font:600 13px system-ui,sans-serif;cursor:pointer;display:block">'+T('Country page')+' →</button>'; }
 
 var sel = document.getElementById('mapsel'), fr = document.getElementById('frame');
-var START = [{"key": "debt", "title": "Country Economic Data", "desc": "Debt, reserves, rates and fundamentals for every country, with a year slider, a formula builder and sources for every number."}, {"key": "score", "title": "Country-Risk Scorecard", "desc": "Ten fiscal, external and price/credit indicators ranked across countries each year, with adjustable weights, a year slider and an honest back-test."}, {"key": "stress", "title": "Debt Stress Test", "desc": "How fast each country's public debt would grow under shocks to interest rates, growth, the primary balance, the exchange rate and a one-off bill, with every country compared."}], LEAD = "Interactive maps of government debt, wars, resources, politics, housing, poverty and more. Every number has a source. To begin, the three maps on public debt:", SHARE = document.getElementById('share'), ST = document.getElementById('start');
+var START = [{"key": "debt", "title": "Country Economic Data", "desc": "Debt, reserves, rates and fundamentals for every country, with a year slider, a formula builder and sources for every number."}, {"key": "score", "title": "Country-Risk Scorecard", "desc": "Ten fiscal, external and price/credit indicators ranked across countries each year, with adjustable weights, a year slider and an honest back-test."}, {"key": "stress", "title": "Debt Stress Test", "desc": "How fast each country's public debt would grow under shocks to interest rates, growth, the primary balance, the exchange rate and a one-off bill, with every country compared."}], LEAD = "Interactive maps of government debt, wars, resources, politics, housing, poverty and more. Every number has a source. To begin, the three maps on public debt:", MISSION = "Our mission is to create interactive, easy-to-understand content about economics and historical financial developments.", SHARE = document.getElementById('share'), ST = document.getElementById('start');
 function escH(x){ return String(x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function show(k, inner){
   CUR = k; ST.style.display = 'none'; fr.style.display = 'block';
-  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ fr.src = MAPS[i].file + '?v=1797508843' + (inner ? '#'+inner : ''); } }
+  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ fr.src = MAPS[i].file + '?v=1797509204' + (inner ? '#'+inner : ''); } }
   sel.value = k;
   try{ history.replaceState(null,'','#'+k+(inner?'@'+inner:'')); }catch(e){}
 }
@@ -99,7 +100,7 @@ function showStart(){
   try{ history.replaceState(null,'','#'); }catch(e){}
 }
 function renderStart(){
-  var h = '<div class="sw"><h1>' + escH(T(TITLE)) + '</h1><p class="lead">' + escH(T(LEAD)) + '</p><div class="cards">';
+  var h = '<div class="sw"><h1>' + escH(T(TITLE)) + '</h1><p class="mission">' + escH(T(MISSION)) + '</p><p class="lead">' + escH(T(LEAD)) + '</p><div class="cards">';
   START.forEach(function(m){ h += '<div class="card"><h2>' + escH(T(m.title)) + '</h2><p>' + escH(T(m.desc)) + '</p><button type="button" data-k="' + m.key + '">' + escH(T('Open')) + '</button></div>'; });
   h += '</div><p class="more">' + escH(T('Or choose any map from the list above. Every number links to its source.')) + '</p></div>';
   ST.innerHTML = h;
