@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gronkgeopolitics87.github.io/sovereign-risk-atlas/sitemap.xml
