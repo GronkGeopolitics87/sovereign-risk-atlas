@@ -94,7 +94,7 @@ var START = [{"key": "debt", "title": "Country Economic Data", "desc": "Debt, re
 function escH(x){ return String(x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function show(k, inner){
   CUR = k; ST.style.display = 'none'; fr.style.display = 'block';
-  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ fr.src = MAPS[i].file + '?v=1797772493' + (inner ? '#'+inner : ''); } }
+  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ fr.src = MAPS[i].file + '?v=1797773530' + (inner ? '#'+inner : ''); } }
   sel.value = k;
   try{ history.replaceState(null,'','#'+k+(inner?'@'+inner:'')); }catch(e){}
 }
@@ -103,7 +103,7 @@ function showStart(){
   try{ history.replaceState(null,'','#'); }catch(e){}
 }
 function renderStart(){
-  var h = '<div class="sw"><h1>' + escH(T(TITLE)) + '</h1><p class="mission">' + escH(T(MISSION)) + '</p><p class="lead">' + escH(T(LEAD)) + '</p><div class="cards">';
+  var h = '<div class="sw"><h1>' + escH(T(TITLE)) + '</h1><p class="mission">' + escH(T(MISSION)) + '</p><p class="forwho" style="margin:0 0 10px;font-weight:600;color:#1a5fb4">An analytic tool for economists and people who work in finance.</p><p class="lead">' + escH(T(LEAD)) + '</p><div class="cards">';
   START.forEach(function(m){ h += '<div class="card"><h2>' + escH(T(m.title)) + '</h2><p>' + escH(T(m.desc)) + '</p><button type="button" data-k="' + m.key + '">' + escH(T('Open')) + '</button></div>'; });
   h += '</div><div class="secs">';
   SECTIONS.forEach(function(s){ h += '<div class="sec"><h3>' + escH(T(s[0])) + '</h3>'; s[1].forEach(function(k){ MAPS.forEach(function(m){ if(m.key===k) h += '<button type="button" data-k="' + k + '">' + escH(T(m.title)) + '</button>'; }); }); h += '</div>'; });
