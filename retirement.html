@@ -9,36 +9,14 @@ input[type=range]{width:100%}.muted{color:#5b6b7d;font-size:13px}button.go{backg
 .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 14px;margin:8px 0 4px;font-size:12px}
 .bar{height:6px;background:#e3e8ee;border-radius:3px}.bar i{display:block;height:6px;border-radius:3px;background:#1b5da8}
 .warn{color:#8a5a00}table{border-collapse:collapse;font-size:12px;width:100%}th,td{text-align:left;padding:5px 8px;border-top:1px solid #e3e8ee;white-space:nowrap}tr.me{background:#eef4fb}ul.todo{list-style:none;padding:0;margin:0}ul.todo li{padding:5px 0;font-size:14px}ul.todo label{color:#14202e;font-size:14px}ul.todo input{display:inline;width:auto}.visa{font-size:13px;margin-top:6px;padding:6px 10px;border-radius:6px;background:#f1f3f6}.visa.ok{background:#e7f4ea}.visa.no{background:#fdf0dc}.err{color:#b3261e;font-size:14px}a.btn{display:inline-block;margin-left:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}.chip{display:flex;align-items:center;gap:6px;border:1px solid #c5cfda;border-radius:999px;padding:7px 13px;background:#fff;color:#14202e;font-size:14px;cursor:pointer}.chip input{margin:0}.chip:has(input:checked){background:#e7eefb;border-color:#1b5da8}
+summary.card{cursor:pointer;font-size:17px;font-weight:600}
 .wtab th,.wtab td{white-space:normal;border:1px solid #999;vertical-align:top}#wdraft{font-family:Georgia,"Times New Roman",serif;border:1px solid #c5cfda;padding:18px;background:#fff;overflow-wrap:break-word}#wdraft h3{text-align:center;text-transform:uppercase}.wsig{margin:28px 0 0;overflow-wrap:anywhere}
 #printwill{display:none}@media print{body.pw>*{display:none!important}body.pw>#printwill{display:block!important;font:12pt Georgia,"Times New Roman",serif;color:#000}
 body.pw{background:#fff}#printwill table{font:inherit;width:100%}#printwill .wpage>*>tr>td{white-space:normal;border:0;padding:0}#printwill h3{text-align:center;text-transform:uppercase}#printwill .wkeep{break-inside:avoid}.wfoot{text-align:right;margin:18px 0 0;font-size:10pt}}
 </style><style id="sra-look">body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;color:#14202e}button,input,select,textarea{font-family:inherit}a{color:#1a5fb4}h1{font-size:21px}:where(button,select,input[type=text],input[type=number],input[type=search]){border:1px solid #c5cfda;border-radius:6px;padding:5px 9px;background:#fff;color:#14202e}:where(button){cursor:pointer}:where(#top){background:#f3f5f8;border-bottom:1px solid #d8dee6}.in-shell .sra-home{display:none}</style><script>if(window.parent!==window)document.documentElement.classList.add("in-shell")</script><meta name="description" content="Enter your age, savings and goals to get a shortlist of countries to retire to, ranked on money, stability, closeness to family, language, freedoms, safety and health."><link rel="canonical" href="https://gronkgeopolitics87.github.io/sovereign-risk-atlas/best-countries-to-retire-planner.html"><script async src="https://www.googletagmanager.com/gtag/js?id=G-1PHGRN6TH4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});gtag("js",new Date());gtag("config","G-1PHGRN6TH4");</script></head><body><div class="w">
-<div class="card"><h1 style="margin:0 0 6px">Retirement Planner</h1><p style="margin:0">Which countries could suit your retirement? Answer below. Your answers stay in this browser.</p>
+<div class="card"><h1 style="margin:0 0 6px">Retirement Planner</h1><p style="margin:0">Draft your estate documents and check your retirement money. Thinking about moving? That part is optional, at the end. Your answers stay in this browser.</p>
 <p class="muted" style="margin:8px 0 0">A starting shortlist, not financial, tax or legal advice. Retirement visa rules are checked for only <b id="nvisa"></b> countries, and can change. For US states it shows headline tax figures only; for Spanish provinces, home prices, climate and crime. It has no tax data for other countries, and no healthcare-access data.</p></div>
-<div class="card"><h2>1. About you</h2><div class="g">
-<label>Citizenship<select id="cit"></select></label><label>Country you live in now<select id="home"></select></label>
-<label>Your age<input id="age" type="number" min="18" max="100"></label><label>Age you want to retire<input id="ret" type="number" min="18" max="100" value="65"></label></div></div>
-<div class="card"><h2>2. Your money (in today's US dollars)</h2><div class="g">
-<label>Savings and investments now<input id="sav" type="number" min="0" step="1000"></label><label>Added to savings each year until you retire<input id="add" type="number" min="0" step="1000" value="0"></label>
-<label>Pension and other yearly income in retirement<input id="inc" type="number" min="0" step="1000" value="0"></label><label>Yearly spending you want, at prices where you live now<input id="spend" type="number" min="1" step="1000"></label>
-<label>Assumed yearly return above inflation, %<input id="rr" type="number" step="0.5" value="2"></label><label>Share of savings you spend each retired year, %<input id="wd" type="number" min="0" step="0.5" value="4"></label></div></div>
-<div class="card"><h2>3. Family and language</h2><div class="g">
-<label>Where the family you want to be near lives<select id="fam1"></select></label><label>More family elsewhere (optional)<select id="fam2"></select></label>
-<label>How far from them at most<select id="far"><option value="0">Any distance</option><option value="1500">Within 1,500 km</option><option value="4000">Within 4,000 km</option><option value="8000">Within 8,000 km</option></select></label>
-<label>A language you speak<select id="lg1"></select></label><label>Another language (optional)<select id="lg2"></select></label><label>A third (optional)<select id="lg3"></select></label></div></div>
-<div class="card"><h2>4. What matters to you</h2><p class="muted" style="margin:0 0 6px">0 means ignore it. Family and language count only if you chose them above.</p><h3>Money and country</h3><div class="g" id="wts"></div><h3>Life there</h3><div class="g" id="wts2"></div>
-<div class="g" style="margin-top:12px"><label>Part of the world<select id="reg"><option value="">Anywhere</option></select></label>
-<label>Lowest political stability score to accept (0 to 100): <b id="minv">40</b><input id="min" type="range" min="0" max="80" step="5" value="40"></label>
-<label><span><input id="afford" type="checkbox" checked style="display:inline;width:auto"> Only show places my budget covers</span></label>
-<label><span><input id="vonly" type="checkbox" style="display:inline;width:auto"> Only show places where I am a citizen or appear to meet the checked visa rules</span></label></div>
-<label style="margin-top:12px">Climate, culture, hobbies or anything else (passed to Claude, not used in the ranking)<textarea id="notes" rows="3"></textarea></label>
-<p style="margin:12px 0 0"><button class="go" id="go">Rank countries</button> <span class="err" id="err" role="alert"></span></p></div>
-<div id="out"></div>
-<div class="card"><h2>US states</h2><p class="muted" style="margin:0 0 8px">Staying in the United States? Compare all 50 states and DC using your answers above.</p>
-<div class="g"><label>State you live in now<select id="snow"></select></label></div><div class="g" id="swts" style="margin-top:10px"></div>
-<p style="margin:12px 0 8px"><button class="go" id="sgo">Rank US states</button> <span class="err" id="serr" role="alert"></span></p><div id="sout"></div></div>
-<div class="card"><h2>Regions of Spain</h2><p class="muted" style="margin:0 0 8px">Malaga or Barcelona? Compare Spain’s provinces. No need to fill in the form above.</p>
-<div class="g" id="ewts"></div><p style="margin:12px 0 8px"><button class="go" id="ego">Rank Spanish provinces</button> <span class="err" id="eerr" role="alert"></span></p><div id="eout"></div></div>
 <div class="card" id="wcard"><h2>Draft your estate documents (United States)</h2>
 <p class="muted" style="margin:0 0 8px">Free. What you type stays in your browser: nothing is sent or saved, so print or download your draft before you leave. These are drafts, not legal advice. A legal document takes effect only when it is signed the way your state requires.</p>
 <p style="margin:0 0 10px"><label><b>Which document?</b><select id="wl_doc">
@@ -108,7 +86,36 @@ body.pw{background:#fff}#printwill table{font:inherit;width:100%}#printwill .wpa
 <li><label><input type="checkbox"> <b>HIPAA authorisation</b>: who may see your medical records.</label></li>
 <li><label><input type="checkbox"> <b>Beneficiaries</b> on retirement accounts, insurance and bank accounts checked; these usually override a will.</label></li></ul>
 <p class="muted" style="margin:8px 0 0">See an estate planning lawyer if you have a blended family, a dependant with special needs, a business, property in more than one state or country, or an estate large enough to be taxed. A plan to move abroad is another reason: a US will or trust may not work the same way there.</p></div>
-<div class="card muted"><b>How it works.</b> Your budget is pension and income plus the share of savings you chose, with savings grown to your retirement age at the return you chose. The cost of your lifestyle elsewhere is your spending times that country's price level over your own. Each measure is put on a 0 to 100 scale and averaged with your weights; where a country has no figure, it counts as 50. Distance is in a straight line between capital cities. Language is the share of people who can use the most widely spoken of your languages. Climate is not scored. Cost uses national averages: capitals and foreigners usually pay more. Home prices are shown where known and are not scored.
+<div class="card"><h2>Your retirement money (in today's US dollars)</h2><div class="g">
+<label>Your age<input id="age" type="number" min="18" max="100"></label><label>Age you want to retire<input id="ret" type="number" min="18" max="100" value="65"></label>
+<label>Savings and investments now<input id="sav" type="number" min="0" step="1000"></label><label>Added to savings each year until you retire<input id="add" type="number" min="0" step="1000" value="0"></label>
+<label>Pension and other yearly income in retirement<input id="inc" type="number" min="0" step="1000" value="0"></label><label>Yearly spending you want, at prices where you live now<input id="spend" type="number" min="1" step="1000"></label>
+<label>Assumed yearly return above inflation, %<input id="rr" type="number" step="0.5" value="2"></label><label>Share of savings you spend each retired year, %<input id="wd" type="number" min="0" step="0.5" value="4"></label></div>
+<p style="margin:12px 0 0"><button class="go" id="mgo">Check my money</button> <span class="err" id="merr" role="alert"></span></p><div id="mout"></div></div>
+<details id="move"><summary class="card">Where to live (optional): compare countries, US states and Spain</summary>
+<div class="card"><h2>About you</h2><div class="g">
+<label>Citizenship<select id="cit"></select></label><label>Country you live in now<select id="home"></select></label>
+</div></div>
+<div class="card"><h2>Family and language</h2><div class="g">
+<label>Where the family you want to be near lives<select id="fam1"></select></label><label>More family elsewhere (optional)<select id="fam2"></select></label>
+<label>How far from them at most<select id="far"><option value="0">Any distance</option><option value="1500">Within 1,500 km</option><option value="4000">Within 4,000 km</option><option value="8000">Within 8,000 km</option></select></label>
+<label>A language you speak<select id="lg1"></select></label><label>Another language (optional)<select id="lg2"></select></label><label>A third (optional)<select id="lg3"></select></label></div></div>
+<div class="card"><h2>Quick poll: your move</h2><p class="muted" style="margin:0 0 4px">Tap everything you care about. No ranking needed.</p>
+<h3>Which of these would you want in a new country?</h3><div class="chips" id="wts"></div><h3>And in daily life there?</h3><div class="chips" id="wts2"></div>
+<div class="g" style="margin-top:12px"><label>Part of the world<select id="reg"><option value="">Anywhere</option></select></label>
+<label>How much political risk can you live with?<select id="min"><option value="0">Any level</option><option value="40" selected>Avoid the least stable places</option><option value="60">Only very stable places</option></select></label>
+<label><span><input id="afford" type="checkbox" checked style="display:inline;width:auto"> Only show places my budget covers</span></label>
+<label><span><input id="vonly" type="checkbox" style="display:inline;width:auto"> Only show places where I am a citizen or appear to meet the checked visa rules</span></label></div>
+<label style="margin-top:12px">Climate, culture, hobbies or anything else (passed to Claude, not used in the ranking)<textarea id="notes" rows="3"></textarea></label>
+<p style="margin:12px 0 0"><button class="go" id="go">Rank countries</button> <span class="err" id="err" role="alert"></span></p></div>
+<div id="out"></div>
+<div class="card"><h2>US states</h2><p style="margin:0 0 6px"><b>What would you want in a state?</b> Tap all that apply.</p><p class="muted" style="margin:0 0 8px">Staying in the United States? Compare all 50 states and DC using your answers above.</p>
+<div class="g"><label>State you live in now<select id="snow"></select></label></div><div class="chips" id="swts" style="margin-top:10px"></div>
+<p style="margin:12px 0 8px"><button class="go" id="sgo">Rank US states</button> <span class="err" id="serr" role="alert"></span></p><div id="sout"></div></div>
+<div class="card"><h2>Regions of Spain</h2><p class="muted" style="margin:0 0 8px">Malaga or Barcelona? Compare Spain’s provinces. No need to fill in the form above.</p>
+<p style="margin:0 0 6px"><b>What would you want in a Spanish province?</b> Tap all that apply.</p><div class="chips" id="ewts"></div><p style="margin:12px 0 8px"><button class="go" id="ego">Rank Spanish provinces</button> <span class="err" id="eerr" role="alert"></span></p><div id="eout"></div></div>
+</details>
+<div class="card muted"><b>How it works.</b> Your budget is pension and income plus the share of savings you chose, with savings grown to your retirement age at the return you chose. The cost of your lifestyle elsewhere is your spending times that country's price level over your own. Each measure is put on a 0 to 100 scale and averaged; the things you tap count equally; where a country has no figure, it counts as 50. Distance is in a straight line between capital cities. Language is the share of people who can use the most widely spoken of your languages. Climate is not scored. Cost uses national averages: capitals and foreigners usually pay more. Home prices are shown where known and are not scored.
 <br><b>US states.</b> Price level: <a href="https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025" target="_blank" rel="noopener">BEA regional price parities, 2025</a>. Home value and rent: <a href="https://data.census.gov" target="_blank" rel="noopener">US Census Bureau, American Community Survey 2025</a> (medians). Top income tax rate (1 January 2026) and <a href="https://taxfoundation.org/data/all/state/estate-inheritance-taxes/" target="_blank" rel="noopener">estate and inheritance taxes</a> (1 October 2026): <a href="https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/" target="_blank" rel="noopener">Tax Foundation</a>. Social Security: <a href="https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/" target="_blank" rel="noopener">AARP</a>. The top rate is the highest bracket, not what you would pay; Washington’s tax on high capital gains is shown as none. Property and sales taxes, weather, disasters and healthcare are not counted. Estate tax is compared with your expected savings plus a median home.
 <br><b>Spain’s provinces.</b> Home price: <a href="https://boletinestadistico.transportes.gob.es/2?nivel=2&orden=35000000" target="_blank" rel="noopener">Spanish government appraised values</a>, April to June 2026. Heating and cooling need (degree days, 2025; higher means colder winters or hotter summers): <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_chddr2_a/default/table" target="_blank" rel="noopener">Eurostat</a>. Police-recorded robberies and home burglaries per 100,000 people (2024): <a href="https://ec.europa.eu/eurostat/databrowser/view/crim_gen_reg/default/table" target="_blank" rel="noopener">Eurostat</a>. The Balearics use Mallorca’s climate and crime figures, Las Palmas uses Gran Canaria’s; a missing figure counts as middling. Prices and crime differ widely within a province, and rents and living costs are not compared.
 <br><b>Estate documents.</b> Signing rules: Justia’s 50-state surveys of <a href="https://www.justia.com/estate-planning/estate-planning-probate-forms-50-state-resources/wills-forms-50-state-resources/" target="_blank" rel="noopener">wills</a>, <a href="https://www.justia.com/estate-planning/power-of-attorney/power-of-attorney-laws-50-state-survey/" target="_blank" rel="noopener">powers of attorney</a> and <a href="https://www.justia.com/estate-planning/estate-planning-probate-forms-50-state-resources/forms-for-advance-directives-living-wills/" target="_blank" rel="noopener">advance directives</a>; Louisiana wills: <a href="https://legis.la.gov/legis/Law.aspx?d=108901" target="_blank" rel="noopener">Civil Code art. 1576</a>; New York powers of attorney: <a href="https://www.nysenate.gov/legislation/laws/GOB/5-1501B" target="_blank" rel="noopener">GOB 5-1501B</a>; California’s notice: <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=4128" target="_blank" rel="noopener">Probate Code 4128</a>; states with their own directive form: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2980344/" target="_blank" rel="noopener">a study of the law as of 2007</a>, so check yours. The wording is general, written for this site, and has not been reviewed by a lawyer.
@@ -127,12 +134,13 @@ function clamp(v){return Math.max(0,Math.min(100,v));}
 var isos=Object.keys(D).sort(function(a,b){return D[a].n.localeCompare(D[b].n);});
 ['cit','home'].forEach(function(i){ $(i).innerHTML='<option value="">Choose…</option>'+isos.map(function(k){return '<option value="'+k+'">'+esc(D[k].n)+'</option>';}).join(''); });
 var regs={}; isos.forEach(function(k){ if(D[k].reg) regs[D[k].reg]=1; }); $('reg').innerHTML+=Object.keys(regs).sort().map(function(r){return '<option>'+esc(r)+'</option>';}).join('');
-function slider(w){return '<label>'+w[1]+': <b id="v_'+w[0]+'">'+w[2]+'</b><input type="range" min="0" max="5" value="'+w[2]+'" id="w_'+w[0]+'"></label>';}
-$('wts').innerHTML=W.filter(function(w){return LIFE.indexOf(w[0])<0;}).map(slider).join(''); $('wts2').innerHTML=W.filter(function(w){return LIFE.indexOf(w[0])>=0;}).map(slider).join('');
+function chip(p,w){ return '<label class="chip"><input type="checkbox" id="'+p+w[0]+'">'+w[1]+'</label>'; }
+function picked(p,w){ return $(p+w[0]).checked?1:0; }
+$('wts').innerHTML=W.filter(function(w){return LIFE.indexOf(w[0])<0;}).map(function(w){return chip('w_',w);}).join(''); $('wts2').innerHTML=W.filter(function(w){return LIFE.indexOf(w[0])>=0;}).map(function(w){return chip('w_',w);}).join('');
 $('fam1').innerHTML=$('fam2').innerHTML='<option value="">No preference</option>'+isos.map(function(k){return '<option value="'+k+'">'+esc(D[k].n)+'</option>';}).join('');
 var LANGS={}; isos.forEach(function(k){ (D[k].lang||[]).forEach(function(q){ LANGS[q[0]]=1; }); });
 $('lg1').innerHTML=$('lg2').innerHTML=$('lg3').innerHTML='<option value="">None chosen</option>'+Object.keys(LANGS).filter(function(l){return !/^[a-z]{2,3}$/.test(l);}).sort().map(function(l){return '<option>'+esc(l)+'</option>';}).join('');
-document.addEventListener('input',function(e){ var t=e.target; if(t.id.indexOf('w_')===0) $('v_'+t.id.slice(2)).textContent=t.value; if(t.id.indexOf('s_')===0) $('sv_'+t.id.slice(2)).textContent=t.value; if(t.id.indexOf('e_')===0) $('ev_'+t.id.slice(2)).textContent=t.value; if(t.id==='min') $('minv').textContent=t.value; $('err').textContent=''; $('serr').textContent=''; $('eerr').textContent=''; });
+document.addEventListener('input',function(){ ['err','serr','eerr','merr'].forEach(function(i){ $(i).textContent=''; }); });
 function wb(ind,into){ return fetch('https://api.worldbank.org/v2/country/all/indicator/'+ind+'?format=json&per_page=400&mrnev=1').then(function(r){return r.json();}).then(function(j){ j[1].forEach(function(q){ if(q.value!==null) into[q.countryiso3code]=[q.value,+q.date]; }); }); }
 // capital city positions, for the distance to family
 function places(){ return fetch('https://api.worldbank.org/v2/country?format=json&per_page=400').then(function(r){return r.json();}).then(function(j){ j[1].forEach(function(q){ if(q.latitude&&q.longitude) GEO[q.id]=[+q.latitude,+q.longitude]; }); }); }
@@ -146,24 +154,36 @@ function famKm(a,k){ if(!a.fam.length) return null; var t=0; for(var i=0;i<a.fam
 function talk(a,k){ var best=null; (D[k].lang||[]).forEach(function(q){ if(a.langs.indexOf(q[0])>=0&&(!best||q[1]>best[1])) best=q; }); return best; }
 var loading=loadWB();
 function num(i){ var v=$(i).value.trim(); return v===''?NaN:+v; }
-function answers(){
-  var a={cit:$('cit').value,home:$('home').value,age:num('age'),ret:num('ret'),sav:num('sav'),add:num('add')||0,inc:num('inc')||0,spend:num('spend'),rr:num('rr')||0,wd:num('wd')||0};
-  if(!a.cit||!a.home) return 'Choose your citizenship and the country you live in.';
+// the money figures alone, so the budget check needs nothing about moving
+function money(){
+  var a={age:num('age'),ret:num('ret'),sav:num('sav'),add:num('add')||0,inc:num('inc')||0,spend:num('spend'),rr:num('rr')||0,wd:num('wd')||0};
   if(!(a.age>=18&&a.age<=100&&a.ret>=18&&a.ret<=100)) return 'Enter both ages, between 18 and 100.';
   if(!(a.sav>=0)) return 'Enter your savings (0 is fine).';
   if(!(a.spend>0)) return 'Enter the yearly spending you want.';
   if(a.add<0||a.inc<0||a.wd<0||a.rr<=-50||a.rr>50) return 'Check the money figures: none can be negative, and the return must be realistic.';
-  a.fam=['fam1','fam2'].map(function(i){return $(i).value;}).filter(function(v,i,l){return v&&l.indexOf(v)===i;});
-  a.langs=['lg1','lg2','lg3'].map(function(i){return $(i).value;}).filter(function(v,i,l){return v&&l.indexOf(v)===i;}); a.far=+$('far').value; a.vonly=$('vonly').checked;
-  if(a.far&&!a.fam.length) return 'Choose where your family lives, or set the distance back to any.';
   var n=Math.max(0,a.ret-a.age), r=a.rr/100, g=Math.pow(1+r,n);
   a.years=n; a.pot=a.sav*g+a.add*(r?(g-1)/r:n); a.budget=a.inc+a.pot*a.wd/100;
   return a;
 }
+$('mgo').onclick=function(){
+  var a=money(); if(typeof a==='string'){ $('merr').textContent=a; $('mout').innerHTML=''; return; } $('merr').textContent='';
+  var gap=a.spend-a.budget, need=a.wd?(a.spend-a.inc)*100/a.wd:null;
+  $('mout').innerHTML='<p>At '+a.ret+' you would have about <b>'+usd(a.pot)+'</b> in savings and <b>'+usd(a.budget)+'</b> a year to spend. You want '+usd(a.spend)+'.</p><p class="'+(gap>0?'warn':'')+'"><b>'+
+    (gap>0?'You are short by about '+usd(gap)+' a year.':'Your plan covers that, with about '+usd(-gap)+' a year to spare.')+'</b>'+(gap>0&&need!==null?' Closing it takes about '+usd(need)+' in savings at retirement.':'')+'</p><p class="muted">Before tax, using the return and spending share you entered. Not financial advice.</p>';
+};
+function answers(){
+  var a=money(); if(typeof a==='string') return a;
+  a.cit=$('cit').value; a.home=$('home').value;
+  if(!a.cit||!a.home) return 'Choose your citizenship and the country you live in.';
+  a.fam=['fam1','fam2'].map(function(i){return $(i).value;}).filter(function(v,i,l){return v&&l.indexOf(v)===i;});
+  a.langs=['lg1','lg2','lg3'].map(function(i){return $(i).value;}).filter(function(v,i,l){return v&&l.indexOf(v)===i;}); a.far=+$('far').value; a.vonly=$('vonly').checked;
+  if(a.far&&!a.fam.length) return 'Choose where your family lives, or set the distance back to any.';
+  return a;
+}
 function rank(a){
-  var base=PL[a.home], weights={}, sum=0; W.forEach(function(w){ weights[w[0]]=+$('w_'+w[0]).value; sum+=weights[w[0]]; });
+  var base=PL[a.home], weights={}, sum=0; W.forEach(function(w){ weights[w[0]]=picked('w_',w); sum+=weights[w[0]]; });
   if(!a.fam.length) weights.fam=0; if(!a.langs.length) weights.lang=0;
-  if(!W.some(function(w){return weights[w[0]]>0;})) return 'Give at least one measure a weight above 0.';
+  if(!W.some(function(w){return weights[w[0]]>0;})) return 'Tap at least one thing you care about in the poll.';
   if(!base) return 'The World Bank has no price level for '+D[a.home].n+', so costs cannot be compared from there.';
   var min=+$('min').value, reg=$('reg').value, only=$('afford').checked;
   var list=isos.filter(function(k){ var c=D[k]; return PL[k]&&c.safe&&c.econ!==undefined&&c.safe[0]>=min&&(!reg||c.reg===reg); }).map(function(k){
@@ -243,7 +263,7 @@ function show(a,res){
   var head='<div class="card"><h2>Your budget</h2><p style="margin:0">At '+a.ret+' you would have about <b>'+usd(a.pot)+'</b> in savings and <b>'+usd(a.budget)+'</b> a year to spend, in today’s money. You want '+usd(a.spend)+' a year at prices in '+esc(D[a.home].n)+'.</p>';
   var yes=Object.keys(VISA).filter(function(k){return D[k]&&k!==a.cit&&canGo(a,k);}).map(function(k){return D[k].n;}).sort();
   head+='<p style="margin:8px 0 0"><b>Visas:</b> of the '+Object.keys(VISA).length+' countries with checked rules, your figures appear to open '+(yes.length?yes.length+': '+esc(yes.join(', ')):'none')+'.</p></div>';
-  if(!res.list.length){ $('out').innerHTML=head+'<div class="card">No country passes all your limits. Lower the stability minimum, choose a wider part of the world, or untick one of the “Only show” boxes.</div>'; return; }
+  if(!res.list.length){ $('out').innerHTML=head+'<div class="card">No country passes all your limits. Accept more political risk, choose a wider part of the world, or untick one of the “Only show” boxes.</div>'; return; }
   var shown=W.filter(function(w){return res.weights[w[0]]>0;});
   $('out').innerHTML=head+'<div class="card"><h2>Best matches ('+Math.min(10,res.list.length)+' of '+res.list.length+')</h2>'+res.list.slice(0,10).map(function(q,i){
     return '<div class="r"><h3><span>'+(i+1)+'. <a href="#" data-iso="'+q.iso+'">'+esc(q.c.n)+'</a></span><span>'+Math.round(q.score)+'/100</span></h3><div class="bars">'+shown.map(function(w){ var k=w[0]; return '<div>'+w[3]+' '+(q.s[k]===undefined?'no data':Math.round(q.s[k]))+'<div class="bar"><i style="width:'+(q.s[k]||0)+'%"></i></div></div>'; }).join('')+
@@ -256,7 +276,7 @@ function summary(a,res){ return ['Help me plan where to retire. Ask me follow-up
   'Savings now '+usd(a.sav)+', adding '+usd(a.add)+' a year; pension and other income '+usd(a.inc)+' a year.',
   'Expected budget '+usd(a.budget)+' a year (assumes '+a.rr+'% real return and spending '+a.wd+'% of savings a year). I want '+usd(a.spend)+' a year at home prices.',
   'Family I want to be near: '+(a.fam.length?a.fam.map(function(k){return D[k].n;}).join(', ')+(a.far?' (within '+a.far+' km)':''):'no preference')+'. Languages I speak: '+(a.langs.join(', ')||'not given')+'.',
-  (TOPSTATES?'Top US states on my weights: '+TOPSTATES.map(function(q){return q.n;}).join(', ')+'.\n':'')+'What matters (0-5): '+W.map(function(w){return w[1]+' '+res.weights[w[0]];}).join(', ')+'.', $('notes').value?'More about me: '+$('notes').value:'','','Shortlist from the Sovereign Risk Atlas:']
+  (TOPSTATES?'Top US states for what I picked: '+TOPSTATES.map(function(q){return q.n;}).join(', ')+'.\n':'')+'What I care about: '+W.filter(function(w){return res.weights[w[0]];}).map(function(w){return w[1];}).join(', ')+'.', $('notes').value?'More about me: '+$('notes').value:'','','Shortlist from the Sovereign Risk Atlas:']
   .concat(res.list.slice(0,8).map(function(q,i){return (i+1)+'. '+q.c.n+': '+facts(q).join('; ')+'. '+visa(a,q.iso).t+(VISA[q.iso]?' (source checked '+CHECKED+': '+VISA[q.iso].url+')':'');})).join('\n'); }
 function run(){
   var a=answers(); if(typeof a==='string'){ $('err').textContent=a; return; }
@@ -273,16 +293,16 @@ var STATES=[['Alabama',89.9,246500,1121,5.0],['Alaska',104.0,385100,1500,0],['Ar
 var SSTAX=['Colorado','Connecticut','Minnesota','Montana','New Mexico','Rhode Island','Utah','Vermont'];
 var ESTATE={'Connecticut':15000000,'Hawaii':5490000,'Illinois':4000000,'Maine':7160000,'Maryland':5000000,'Massachusetts':2000000,'Minnesota':3000000,'New York':7350000,'Oregon':1000000,'Rhode Island':1838056,'Vermont':5000000,'Washington':3000000,'District of Columbia':4988400};
 var INHERIT=['Kentucky','Maryland','Nebraska','New Jersey','Pennsylvania'];
-var SW=[['cost','Low living costs',5],['house','Cheaper homes',3],['inc','Low income tax',3],['ss','Social Security not taxed',3],['death','No estate or inheritance tax',2]], TOPSTATES=null;
-$('swts').innerHTML=SW.map(function(w){return '<label>'+w[1]+': <b id="sv_'+w[0]+'">'+w[2]+'</b><input type="range" min="0" max="5" value="'+w[2]+'" id="s_'+w[0]+'"></label>';}).join('');
+var SW=[['cost','Low living costs'],['house','Cheaper homes'],['inc','Low income tax'],['ss','Social Security not taxed'],['death','No estate or inheritance tax']], TOPSTATES=null;
+$('swts').innerHTML=SW.map(function(w){return chip('s_',w);}).join('');
 $('snow').innerHTML='<option value="">I do not live in a US state</option>'+STATES.map(function(q){return '<option>'+q[0]+'</option>';}).join('');
 function deathTax(n,estate){ var t=[], sc=100;
   if(INHERIT.indexOf(n)>=0){ t.push('Inheritance tax'); sc=35; }
   if(ESTATE[n]){ t.push('Estate tax above '+usd(ESTATE[n])); sc=estate>ESTATE[n]?0:Math.min(sc,75); }
   return {t:t.join('; ')||'None',s:sc}; }
 function rankStates(a,abroad){
-  var now=STATES.filter(function(q){return q[0]===$('snow').value;})[0], weights={}, n=0; SW.forEach(function(w){ weights[w[0]]=+$('s_'+w[0]).value; n+=weights[w[0]]; });
-  if(!n) return 'Give at least one state measure a weight above 0.';
+  var now=STATES.filter(function(q){return q[0]===$('snow').value;})[0], weights={}, n=0; SW.forEach(function(w){ weights[w[0]]=picked('s_',w); n+=weights[w[0]]; });
+  if(!n) return 'Tap at least one thing you want in a state.';
   var spendUS=a.spend*(abroad||1)*100/(now?now[1]:100);
   var lo=function(i){return Math.min.apply(null,STATES.map(function(q){return q[i];}));}, hi=function(i){return Math.max.apply(null,STATES.map(function(q){return q[i];}));};
   var scale=function(v,i){return 100*(hi(i)-v)/(hi(i)-lo(i));};
@@ -296,7 +316,7 @@ function showStates(a,res){
     res.list.map(function(q,i){ return '<tr'+(q.n===$('snow').value?' class="me"':'')+'><td>'+(i+1)+'. '+q.n+'</td><td>'+Math.round(q.score)+'</td><td>'+usd(q.cost)+'</td><td>'+(q.cover>=1?'Yes':'No ('+Math.round(100*q.cover)+'%)')+'</td><td>'+usd(q.home)+'</td><td>'+usd(q.rent)+'</td><td>'+(q.inc?q.inc+'%':'None')+'</td><td>'+(q.ss?'Some taxed':'Not taxed')+'</td><td>'+q.death+'</td></tr>'; }).join('')+'</table></div>';
 }
 $('sgo').onclick=function(){
-  var a=answers(); if(typeof a==='string'){ $('serr').textContent=a+' (Fill in sections 1 and 2 above.)'; return; }
+  var a=answers(); if(typeof a==='string'){ $('serr').textContent=a+' (Fill in “Your retirement money” and “About you” first.)'; return; }
   var go=function(){ var abroad=1; if(a.home!=='USA'){ if(!PL.USA||!PL[a.home]){ $('serr').textContent='No price level is available to convert your spending from where you live.'; return; } abroad=PL.USA[0]/PL[a.home][0]; $('snow').value=''; }
     var res=rankStates(a,abroad); if(typeof res==='string'){ $('serr').textContent=res; return; } $('serr').textContent=''; showStates(a,res); };
   if(a.home==='USA'||ready) go(); else { $('serr').textContent='Loading World Bank price data…'; if(failed) loading=loadWB(); loading.then(function(){ if(ready) go(); else $('serr').textContent='Could not load the World Bank data. Try again.'; }); }
@@ -304,11 +324,11 @@ $('sgo').onclick=function(){
 // Spain by province: [name, house price per m2 in euros, yearly change %, heating degree days, cooling degree days, robberies and home burglaries per 100,000]
 var ESP=[['A Coruña',1749.5,11.9,1282,28,45,105],['Álava',2531.3,7.7,1932,92,59,112],['Albacete',1236.2,13.8,1583,511,53,175],['Alicante',2020.7,14.1,892,598,110,286],['Almería',1492.6,13.9,1006,476,97,151],['Asturias',1798.5,14.0,1682,22,34,77],['Ávila',1167.0,14.3,2155,271,29,198],['Badajoz',1029.0,9.3,1166,613,32,127],['Balearic Islands (Mallorca)',3980.8,13.1,690,517,116,164],['Barcelona',3204.2,9.7,1576,299,371,194],['Bizkaia',3024.7,10.8,1152,103,124,168],['Burgos',1500.1,16.8,2316,93,43,133],['Cáceres',950.5,6.7,1221,658,19,85],['Cádiz',2043.0,15.7,619,555,59,114],['Cantabria',2122.0,14.6,1736,41,41,187],['Castellón',1464.5,14.6,1390,424,78,281],['Ceuta',2214.9,6.5,228,477,168,25],['Ciudad Real',854.2,14.3,1470,689,35,123],['Córdoba',1307.1,10.5,1131,744,48,142],['Cuenca',950.3,9.7,1869,424,31,154],['Gipuzkoa',3514.6,12.8,1290,102,73,213],['Girona',2162.8,9.9,1511,319,146,307],['Granada',1673.3,13.1,1574,428,71,166],['Guadalajara',1755.3,15.8,2287,173,40,166],['Huelva',1567.2,15.9,869,495,61,164],['Huesca',1492.9,15.2,1989,315,56,136],['Jaén',912.7,8.6,1242,752,28,122],['La Rioja',1476.8,12.1,2080,138,38,181],['Las Palmas (Gran Canaria)',2263.0,13.1,106,141,84,71],['León',1086.7,13.3,2500,93,36,112],['Lleida',1276.5,6.8,2092,278,104,234],['Lugo',1173.4,9.2,1774,63,13,94],['Madrid',4089.6,12.6,1727,498,158,126],['Málaga',3083.5,13.8,989,494,105,178],['Melilla',2164.5,8.6,382,518,123,43],['Murcia',1350.1,13.9,966,627,137,252],['Navarre',1936.4,8.5,1774,214,70,158],['Ourense',1070.3,5.6,1950,139,36,115],['Palencia',1127.6,14.0,2355,136,20,86],['Pontevedra',1825.8,12.7,1377,101,36,77],['Salamanca',1503.5,13.6,1872,260,40,108],['Santa Cruz de Tenerife',2296.6,15.2,null,null,88,103],['Segovia',1530.1,18.1,2194,224,14,156],['Seville',1889.8,12.9,824,776,129,141],['Soria',1192.6,16.1,2334,121,20,164],['Tarragona',1817.9,13.0,1193,537,144,288],['Teruel',1052.3,14.2,2246,167,8,122],['Toledo',1261.3,17.3,1494,638,52,201],['Valencia',1980.1,17.6,1193,521,132,255],['Valladolid',1658.4,15.6,2047,230,33,135],['Zamora',1005.7,14.0,2092,200,13,129],['Zaragoza',1944.3,14.4,1614,392,126,146]];
 ESP=ESP.map(function(q){ return [q[0],q[1],q[2],q[3],q[4],q[5]===undefined?0:q[5]+(q[6]||0)]; });
-var EW=[['price','Cheaper homes',4],['winter','Mild winters',3],['summer','Cooler summers',2],['crime','Fewer robberies and burglaries',3]];
-$('ewts').innerHTML=EW.map(function(w){return '<label>'+w[1]+': <b id="ev_'+w[0]+'">'+w[2]+'</b><input type="range" min="0" max="5" value="'+w[2]+'" id="e_'+w[0]+'"></label>';}).join('');
+var EW=[['price','Cheaper homes'],['winter','Mild winters'],['summer','Cooler summers'],['crime','Fewer robberies and burglaries']];
+$('ewts').innerHTML=EW.map(function(w){return chip('e_',w);}).join('');
 function rankSpain(){
-  var weights={}, n=0; EW.forEach(function(w){ weights[w[0]]=+$('e_'+w[0]).value; n+=weights[w[0]]; });
-  if(!n) return 'Give at least one measure a weight above 0.';
+  var weights={}, n=0; EW.forEach(function(w){ weights[w[0]]=picked('e_',w); n+=weights[w[0]]; });
+  if(!n) return 'Tap at least one thing you want.';
   var col={price:1,winter:3,summer:4,crime:5}, range={};
   Object.keys(col).forEach(function(k){ var v=ESP.map(function(q){return q[col[k]];}).filter(function(x){return x!==null;}); range[k]=[Math.min.apply(null,v),Math.max.apply(null,v)]; });
   return ESP.map(function(q){ var t=0; EW.forEach(function(w){ var k=w[0], v=q[col[k]]; t+=(v===null?50:100*(range[k][1]-v)/(range[k][1]-range[k][0]))*weights[k]; });
