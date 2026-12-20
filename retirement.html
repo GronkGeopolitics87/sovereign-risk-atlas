@@ -9,9 +9,12 @@ input[type=range]{width:100%}.muted{color:#5b6b7d;font-size:13px}button.go{backg
 .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 14px;margin:8px 0 4px;font-size:12px}
 .bar{height:6px;background:#e3e8ee;border-radius:3px}.bar i{display:block;height:6px;border-radius:3px;background:#1b5da8}
 .warn{color:#8a5a00}table{border-collapse:collapse;font-size:12px;width:100%}th,td{text-align:left;padding:5px 8px;border-top:1px solid #e3e8ee;white-space:nowrap}tr.me{background:#eef4fb}ul.todo{list-style:none;padding:0;margin:0}ul.todo li{padding:5px 0;font-size:14px}ul.todo label{color:#14202e;font-size:14px}ul.todo input{display:inline;width:auto}.visa{font-size:13px;margin-top:6px;padding:6px 10px;border-radius:6px;background:#f1f3f6}.visa.ok{background:#e7f4ea}.visa.no{background:#fdf0dc}.err{color:#b3261e;font-size:14px}a.btn{display:inline-block;margin-left:10px}
+.wtab th,.wtab td{white-space:normal;border:1px solid #999;vertical-align:top}#wdraft{font-family:Georgia,"Times New Roman",serif;border:1px solid #c5cfda;padding:18px;background:#fff;overflow-wrap:break-word}#wdraft h3{text-align:center;text-transform:uppercase}.wsig{margin:28px 0 0;overflow-wrap:anywhere}
+#printwill{display:none}@media print{body.pw>*{display:none!important}body.pw>#printwill{display:block!important;font:12pt Georgia,"Times New Roman",serif;color:#000}
+body.pw{background:#fff}#printwill table{font:inherit;width:100%}#printwill .wpage>*>tr>td{white-space:normal;border:0;padding:0}#printwill h3{text-align:center;text-transform:uppercase}#printwill .wkeep{break-inside:avoid}.wfoot{text-align:right;margin:18px 0 0;font-size:10pt}}
 </style><style id="sra-look">body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;color:#14202e}button,input,select,textarea{font-family:inherit}a{color:#1a5fb4}h1{font-size:21px}:where(button,select,input[type=text],input[type=number],input[type=search]){border:1px solid #c5cfda;border-radius:6px;padding:5px 9px;background:#fff;color:#14202e}:where(button){cursor:pointer}:where(#top){background:#f3f5f8;border-bottom:1px solid #d8dee6}.in-shell .sra-home{display:none}</style><script>if(window.parent!==window)document.documentElement.classList.add("in-shell")</script><meta name="description" content="Enter your age, savings and goals to get a shortlist of countries to retire to, ranked on money, stability, closeness to family, language, freedoms, safety and health."><link rel="canonical" href="https://gronkgeopolitics87.github.io/sovereign-risk-atlas/best-countries-to-retire-planner.html"><script async src="https://www.googletagmanager.com/gtag/js?id=G-1PHGRN6TH4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});gtag("js",new Date());gtag("config","G-1PHGRN6TH4");</script></head><body><div class="w">
 <div class="card"><h1 style="margin:0 0 6px">Retirement Planner</h1><p style="margin:0">Which countries could suit your retirement? Answer below. Your answers stay in this browser.</p>
-<p class="muted" style="margin:8px 0 0">A starting shortlist, not financial, tax or legal advice. Retirement visa rules are checked for only <b id="nvisa"></b> countries, and can change. For US states it shows headline tax figures only; it has no tax data for other countries, and no healthcare-access data.</p></div>
+<p class="muted" style="margin:8px 0 0">A starting shortlist, not financial, tax or legal advice. Retirement visa rules are checked for only <b id="nvisa"></b> countries, and can change. For US states it shows headline tax figures only; for Spanish provinces, home prices, climate and crime. It has no tax data for other countries, and no healthcare-access data.</p></div>
 <div class="card"><h2>1. About you</h2><div class="g">
 <label>Citizenship<select id="cit"></select></label><label>Country you live in now<select id="home"></select></label>
 <label>Your age<input id="age" type="number" min="18" max="100"></label><label>Age you want to retire<input id="ret" type="number" min="18" max="100" value="65"></label></div></div>
@@ -34,7 +37,69 @@ input[type=range]{width:100%}.muted{color:#5b6b7d;font-size:13px}button.go{backg
 <div class="card"><h2>US states</h2><p class="muted" style="margin:0 0 8px">Staying in the United States? Compare all 50 states and DC using your answers above.</p>
 <div class="g"><label>State you live in now<select id="snow"></select></label></div><div class="g" id="swts" style="margin-top:10px"></div>
 <p style="margin:12px 0 8px"><button class="go" id="sgo">Rank US states</button> <span class="err" id="serr" role="alert"></span></p><div id="sout"></div></div>
-<div class="card"><h2>Estate planning checklist (United States)</h2><p class="muted" style="margin:0 0 8px">What a basic estate plan usually contains. This page does not write legal documents. Signing, witness and notary rules differ by state, and an unsigned or wrongly signed document may have no effect.</p>
+<div class="card"><h2>Regions of Spain</h2><p class="muted" style="margin:0 0 8px">Malaga or Barcelona? Compare Spain’s provinces. No need to fill in the form above.</p>
+<div class="g" id="ewts"></div><p style="margin:12px 0 8px"><button class="go" id="ego">Rank Spanish provinces</button> <span class="err" id="eerr" role="alert"></span></p><div id="eout"></div></div>
+<div class="card" id="wcard"><h2>Draft your estate documents (United States)</h2>
+<p class="muted" style="margin:0 0 8px">Free. What you type stays in your browser: nothing is sent or saved, so print or download your draft before you leave. These are drafts, not legal advice. A legal document takes effect only when it is signed the way your state requires.</p>
+<p style="margin:0 0 10px"><label><b>Which document?</b><select id="wl_doc">
+<option value="will">Last will</option><option value="trust">Revocable living trust</option><option value="poa">Durable financial power of attorney</option><option value="health">Advance healthcare directive (with HIPAA release)</option><option value="bene">Beneficiary designations</option><option value="digital">Digital estate plan</option><option value="letter">Letter of intent</option></select></label></p>
+<div class="g">
+<label>State you live in<select id="wl_state"></select></label>
+<label>Your full legal name<input id="wl_name" autocomplete="off"></label>
+<label>City<input id="wl_city" autocomplete="off"></label>
+<label>County (or parish)<input id="wl_county" autocomplete="off"></label>
+<label data-d="will trust">Married?<select id="wl_married"><option value="no">Not married</option><option value="yes">Married</option></select></label>
+<label data-d="will trust">Spouse’s full name<input id="wl_spouse" autocomplete="off"></label>
+<label data-d="will trust">Children under 18 (one per line)<textarea id="wl_minors" rows="3"></textarea></label>
+<label data-d="will trust">Adult children (one per line)<textarea id="wl_adults" rows="3"></textarea></label>
+<label data-d="will">Guardian for children under 18<input id="wl_guard" autocomplete="off"></label>
+<label data-d="will">Backup guardian<input id="wl_guard2" autocomplete="off"></label>
+<label data-d="will">Executor (carries out the will)<input id="wl_exec" autocomplete="off"></label>
+<label data-d="will">Backup executor<input id="wl_exec2" autocomplete="off"></label>
+<label data-d="trust">Who takes over the trust if you cannot<input id="wl_succ" autocomplete="off"></label>
+<label data-d="trust">Backup for that person<input id="wl_succ2" autocomplete="off"></label>
+<label data-d="trust">What you will put in the trust (one per line)<textarea id="wl_assets" rows="3" placeholder="House at 12 Oak Street&#10;Savings account at First Bank, ending 1234"></textarea></label>
+<label data-d="will trust">Who gets everything that is left?<select id="wl_rest"><option value="spouse">My spouse, then my children</option><option value="kids">My children, in equal shares</option><option value="named">People or charities I name below</option><option value="trust">My living trust (will only)</option></select></label>
+<label data-d="will trust">Named people or charities, one per line with a percentage<textarea id="wl_named" rows="3" placeholder="Maria Lopez, my sister, 60%&#10;Austin Food Bank, 40%"></textarea></label>
+<label data-d="will trust">If none of them outlives you, everything goes to<input id="wl_backup" autocomplete="off"></label>
+<label data-d="will trust">Specific gifts, one per line as item: person<textarea id="wl_gifts" rows="3" placeholder="My grandmother’s ring: Ana Lopez"></textarea></label>
+<label data-d="will">Who takes your pets<input id="wl_pet" autocomplete="off"></label>
+<label data-d="will">Money for the pets’ care, in dollars<input id="wl_petsum" type="number" min="0"></label>
+<label data-d="will trust">Anyone you are deliberately leaving out (one per line)<textarea id="wl_omit" rows="2"></textarea></label>
+<label data-d="poa health">Your agent (the person who acts for you)<input id="wl_agent" autocomplete="off"></label>
+<label data-d="poa health">Agent’s phone<input id="wl_aphone" autocomplete="off"></label>
+<label data-d="poa health">Backup agent<input id="wl_agent2" autocomplete="off"></label>
+<label data-d="poa">May your agent give your money away?<select id="wl_give"><option value="no">No gifts</option><option value="yes">Modest gifts to family and charities I already support</option></select></label>
+<label data-d="health">If you are dying or permanently unconscious<select id="wl_life"><option value="stop">Do not prolong my life; keep me comfortable</option><option value="keep">Use treatment to keep me alive as long as possible</option><option value="agent">Let my agent decide</option></select></label>
+<label data-d="health">Feeding tubes and IV fluids in that case<select id="wl_tube"><option value="no">I do not want them</option><option value="yes">I want them</option><option value="agent">Let my agent decide</option></select></label>
+<label data-d="health">Organ and tissue donation<select id="wl_organ"><option value="yes">Yes, donate</option><option value="no">No</option><option value="agent">Let my agent decide</option></select></label>
+<label data-d="health">Anyone else who may see your medical records (one per line)<textarea id="wl_hipaa" rows="2"></textarea></label>
+<label data-d="health">Other wishes about your care<textarea id="wl_care" rows="3"></textarea></label>
+<label data-d="bene">Accounts and policies, one per line as: account; first choice; backup<textarea id="wl_bene" rows="6" placeholder="401(k) at Acme Co; Alex Sample 100%; Kit Sample 100%&#10;Life insurance, policy 123; Maria Lopez 50%, Ana Lopez 50%; my living trust"></textarea></label>
+<label data-d="digital">Person to handle your digital life<input id="wl_dexec" autocomplete="off"></label>
+<label data-d="digital">Accounts and devices, one per line as: account; what should happen<textarea id="wl_accts" rows="6" placeholder="Email (Gmail); save family messages, then delete&#10;Photos (iCloud); give to my children"></textarea></label>
+<label data-d="digital">Where your sign-in details are kept (never type passwords here)<input id="wl_vault" autocomplete="off" placeholder="Password manager; recovery kit in home safe"></label>
+<label data-d="letter">Funeral, burial or cremation wishes<textarea id="wl_funeral" rows="3"></textarea></label>
+<label data-d="letter">People to tell (one per line)<textarea id="wl_tell" rows="3"></textarea></label>
+<label data-d="letter">Where your documents and valuables are<textarea id="wl_where" rows="3"></textarea></label>
+<label data-d="letter">Care notes: children, pets, anyone who depends on you<textarea id="wl_notes" rows="3"></textarea></label>
+<label data-d="letter">A personal message<textarea id="wl_msg" rows="5"></textarea></label>
+</div>
+<div data-d="will trust"><p style="margin:12px 0 4px"><b>Does any of these apply?</b></p>
+<p style="margin:0 0 8px"><label><input type="checkbox" class="wflag" value="blend"> Children from an earlier relationship, or stepchildren</label><br>
+<label><input type="checkbox" class="wflag" value="needs"> Someone inheriting has a disability or receives government benefits</label><br>
+<label><input type="checkbox" class="wflag" value="biz"> You own a business or part of one</label><br>
+<label><input type="checkbox" class="wflag" value="abroad"> You own property outside the US, or plan to live abroad</label><br>
+<label><input type="checkbox" class="wflag" value="big"> Everything you own, life insurance included, is over $1 million</label><br>
+<label><input type="checkbox" class="wflag" value="fight"> Someone might challenge it</label></p></div>
+<p style="margin:12px 0 8px"><button class="go" id="wgo">Make my draft</button> <span class="err" id="werr" role="alert"></span></p>
+<div id="wres" hidden>
+<div id="wwarn"></div>
+<p id="wbtns"><button class="go" id="wprint">Print or save as PDF</button> <button class="go" id="wdoc">Download to edit (Word)</button></p>
+<div id="wsign"></div>
+<div id="wdraft" translate="no"></div>
+</div></div>
+<div class="card"><h2>Estate planning checklist (United States)</h2><p class="muted" style="margin:0 0 8px">What a basic estate plan usually contains. This page drafts them above; signing happens off the site. Signing, witness and notary rules differ by state, and an unsigned or wrongly signed document may have no effect.</p>
 <ul class="todo">
 <li><label><input type="checkbox"> <b>Last will and testament</b>: who gets your property, who carries that out, and who looks after young children.</label></li>
 <li><label><input type="checkbox"> <b>Revocable living trust</b> (optional): holds assets so they can pass without probate court. You must move the assets into it.</label></li>
@@ -45,6 +110,8 @@ input[type=range]{width:100%}.muted{color:#5b6b7d;font-size:13px}button.go{backg
 <p class="muted" style="margin:8px 0 0">See an estate planning lawyer if you have a blended family, a dependant with special needs, a business, property in more than one state or country, or an estate large enough to be taxed. A plan to move abroad is another reason: a US will or trust may not work the same way there.</p></div>
 <div class="card muted"><b>How it works.</b> Your budget is pension and income plus the share of savings you chose, with savings grown to your retirement age at the return you chose. The cost of your lifestyle elsewhere is your spending times that country's price level over your own. Each measure is put on a 0 to 100 scale and averaged with your weights; where a country has no figure, it counts as 50. Distance is in a straight line between capital cities. Language is the share of people who can use the most widely spoken of your languages. Climate is not scored. Cost uses national averages: capitals and foreigners usually pay more. Home prices are shown where known and are not scored.
 <br><b>US states.</b> Price level: <a href="https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025" target="_blank" rel="noopener">BEA regional price parities, 2025</a>. Home value and rent: <a href="https://data.census.gov" target="_blank" rel="noopener">US Census Bureau, American Community Survey 2025</a> (medians). Top income tax rate (1 January 2026) and <a href="https://taxfoundation.org/data/all/state/estate-inheritance-taxes/" target="_blank" rel="noopener">estate and inheritance taxes</a> (1 October 2026): <a href="https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/" target="_blank" rel="noopener">Tax Foundation</a>. Social Security: <a href="https://www.aarp.org/social-security/faq/which-states-do-not-tax-benefits/" target="_blank" rel="noopener">AARP</a>. The top rate is the highest bracket, not what you would pay; Washington’s tax on high capital gains is shown as none. Property and sales taxes, weather, disasters and healthcare are not counted. Estate tax is compared with your expected savings plus a median home.
+<br><b>Spain’s provinces.</b> Home price: <a href="https://boletinestadistico.transportes.gob.es/2?nivel=2&orden=35000000" target="_blank" rel="noopener">Spanish government appraised values</a>, April to June 2026. Heating and cooling need (degree days, 2025; higher means colder winters or hotter summers): <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_chddr2_a/default/table" target="_blank" rel="noopener">Eurostat</a>. Police-recorded robberies and home burglaries per 100,000 people (2024): <a href="https://ec.europa.eu/eurostat/databrowser/view/crim_gen_reg/default/table" target="_blank" rel="noopener">Eurostat</a>. The Balearics use Mallorca’s climate and crime figures, Las Palmas uses Gran Canaria’s; a missing figure counts as middling. Prices and crime differ widely within a province, and rents and living costs are not compared.
+<br><b>Estate documents.</b> Signing rules: Justia’s 50-state surveys of <a href="https://www.justia.com/estate-planning/estate-planning-probate-forms-50-state-resources/wills-forms-50-state-resources/" target="_blank" rel="noopener">wills</a>, <a href="https://www.justia.com/estate-planning/power-of-attorney/power-of-attorney-laws-50-state-survey/" target="_blank" rel="noopener">powers of attorney</a> and <a href="https://www.justia.com/estate-planning/estate-planning-probate-forms-50-state-resources/forms-for-advance-directives-living-wills/" target="_blank" rel="noopener">advance directives</a>; Louisiana wills: <a href="https://legis.la.gov/legis/Law.aspx?d=108901" target="_blank" rel="noopener">Civil Code art. 1576</a>; New York powers of attorney: <a href="https://www.nysenate.gov/legislation/laws/GOB/5-1501B" target="_blank" rel="noopener">GOB 5-1501B</a>; California’s notice: <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=4128" target="_blank" rel="noopener">Probate Code 4128</a>; states with their own directive form: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2980344/" target="_blank" rel="noopener">a study of the law as of 2007</a>, so check yours. The wording is general, written for this site, and has not been reviewed by a lawyer.
 <br><b>Visa rules.</b> Read from government pages on 20 December 2026; each card links its source. Only your age at retirement, your pension and other income, and your expected savings are compared with the published amounts, converted at the World Bank’s latest annual average exchange rate (PA.NUS.FCRF). Money drawn from savings is not counted as income. Health insurance, criminal-record and other conditions are not tested, rules can differ by nationality and consulate, and a consulate can refuse an application that meets the amounts. Countries marked “not checked” may or may not have a route.
 <br><b>Sources.</b> Political stability: <a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators" target="_blank" rel="noopener">World Bank Worldwide Governance Indicators</a> (CC BY 4.0). Price level (PA.NUS.GDP.PLI) and life expectancy (SP.DYN.LE00.IN): <a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank</a>, read when you open this page, as are capital city positions, freedoms (GOV_WGI_VA.SC), rule of law (GOV_WGI_RL.SC), homicides (VC.IHR.PSRC.P5) and air pollution (EN.ATM.PM25.MC.M3). Languages spoken: Unicode CLDR. Economy: the atlas's <b>country-risk scorecard</b> (IMF, World Bank, BIS). Inflation: 5-year average, World Bank and IMF. Home prices: BIS, OECD and national statistics offices. Coups: the atlas's coup record.</div>
 </div><script>
@@ -65,7 +132,7 @@ $('wts').innerHTML=W.filter(function(w){return LIFE.indexOf(w[0])<0;}).map(slide
 $('fam1').innerHTML=$('fam2').innerHTML='<option value="">No preference</option>'+isos.map(function(k){return '<option value="'+k+'">'+esc(D[k].n)+'</option>';}).join('');
 var LANGS={}; isos.forEach(function(k){ (D[k].lang||[]).forEach(function(q){ LANGS[q[0]]=1; }); });
 $('lg1').innerHTML=$('lg2').innerHTML=$('lg3').innerHTML='<option value="">None chosen</option>'+Object.keys(LANGS).filter(function(l){return !/^[a-z]{2,3}$/.test(l);}).sort().map(function(l){return '<option>'+esc(l)+'</option>';}).join('');
-document.addEventListener('input',function(e){ var t=e.target; if(t.id.indexOf('w_')===0) $('v_'+t.id.slice(2)).textContent=t.value; if(t.id.indexOf('s_')===0) $('sv_'+t.id.slice(2)).textContent=t.value; if(t.id==='min') $('minv').textContent=t.value; $('err').textContent=''; $('serr').textContent=''; });
+document.addEventListener('input',function(e){ var t=e.target; if(t.id.indexOf('w_')===0) $('v_'+t.id.slice(2)).textContent=t.value; if(t.id.indexOf('s_')===0) $('sv_'+t.id.slice(2)).textContent=t.value; if(t.id.indexOf('e_')===0) $('ev_'+t.id.slice(2)).textContent=t.value; if(t.id==='min') $('minv').textContent=t.value; $('err').textContent=''; $('serr').textContent=''; $('eerr').textContent=''; });
 function wb(ind,into){ return fetch('https://api.worldbank.org/v2/country/all/indicator/'+ind+'?format=json&per_page=400&mrnev=1').then(function(r){return r.json();}).then(function(j){ j[1].forEach(function(q){ if(q.value!==null) into[q.countryiso3code]=[q.value,+q.date]; }); }); }
 // capital city positions, for the distance to family
 function places(){ return fetch('https://api.worldbank.org/v2/country?format=json&per_page=400').then(function(r){return r.json();}).then(function(j){ j[1].forEach(function(q){ if(q.latitude&&q.longitude) GEO[q.id]=[+q.latitude,+q.longitude]; }); }); }
@@ -234,5 +301,332 @@ $('sgo').onclick=function(){
     var res=rankStates(a,abroad); if(typeof res==='string'){ $('serr').textContent=res; return; } $('serr').textContent=''; showStates(a,res); };
   if(a.home==='USA'||ready) go(); else { $('serr').textContent='Loading World Bank price data…'; if(failed) loading=loadWB(); loading.then(function(){ if(ready) go(); else $('serr').textContent='Could not load the World Bank data. Try again.'; }); }
 };
+// Spain by province: [name, house price per m2 in euros, yearly change %, heating degree days, cooling degree days, robberies and home burglaries per 100,000]
+var ESP=[['A Coruña',1749.5,11.9,1282,28,45,105],['Álava',2531.3,7.7,1932,92,59,112],['Albacete',1236.2,13.8,1583,511,53,175],['Alicante',2020.7,14.1,892,598,110,286],['Almería',1492.6,13.9,1006,476,97,151],['Asturias',1798.5,14.0,1682,22,34,77],['Ávila',1167.0,14.3,2155,271,29,198],['Badajoz',1029.0,9.3,1166,613,32,127],['Balearic Islands (Mallorca)',3980.8,13.1,690,517,116,164],['Barcelona',3204.2,9.7,1576,299,371,194],['Bizkaia',3024.7,10.8,1152,103,124,168],['Burgos',1500.1,16.8,2316,93,43,133],['Cáceres',950.5,6.7,1221,658,19,85],['Cádiz',2043.0,15.7,619,555,59,114],['Cantabria',2122.0,14.6,1736,41,41,187],['Castellón',1464.5,14.6,1390,424,78,281],['Ceuta',2214.9,6.5,228,477,168,25],['Ciudad Real',854.2,14.3,1470,689,35,123],['Córdoba',1307.1,10.5,1131,744,48,142],['Cuenca',950.3,9.7,1869,424,31,154],['Gipuzkoa',3514.6,12.8,1290,102,73,213],['Girona',2162.8,9.9,1511,319,146,307],['Granada',1673.3,13.1,1574,428,71,166],['Guadalajara',1755.3,15.8,2287,173,40,166],['Huelva',1567.2,15.9,869,495,61,164],['Huesca',1492.9,15.2,1989,315,56,136],['Jaén',912.7,8.6,1242,752,28,122],['La Rioja',1476.8,12.1,2080,138,38,181],['Las Palmas (Gran Canaria)',2263.0,13.1,106,141,84,71],['León',1086.7,13.3,2500,93,36,112],['Lleida',1276.5,6.8,2092,278,104,234],['Lugo',1173.4,9.2,1774,63,13,94],['Madrid',4089.6,12.6,1727,498,158,126],['Málaga',3083.5,13.8,989,494,105,178],['Melilla',2164.5,8.6,382,518,123,43],['Murcia',1350.1,13.9,966,627,137,252],['Navarre',1936.4,8.5,1774,214,70,158],['Ourense',1070.3,5.6,1950,139,36,115],['Palencia',1127.6,14.0,2355,136,20,86],['Pontevedra',1825.8,12.7,1377,101,36,77],['Salamanca',1503.5,13.6,1872,260,40,108],['Santa Cruz de Tenerife',2296.6,15.2,null,null,88,103],['Segovia',1530.1,18.1,2194,224,14,156],['Seville',1889.8,12.9,824,776,129,141],['Soria',1192.6,16.1,2334,121,20,164],['Tarragona',1817.9,13.0,1193,537,144,288],['Teruel',1052.3,14.2,2246,167,8,122],['Toledo',1261.3,17.3,1494,638,52,201],['Valencia',1980.1,17.6,1193,521,132,255],['Valladolid',1658.4,15.6,2047,230,33,135],['Zamora',1005.7,14.0,2092,200,13,129],['Zaragoza',1944.3,14.4,1614,392,126,146]];
+ESP=ESP.map(function(q){ return [q[0],q[1],q[2],q[3],q[4],q[5]===undefined?0:q[5]+(q[6]||0)]; });
+var EW=[['price','Cheaper homes',4],['winter','Mild winters',3],['summer','Cooler summers',2],['crime','Fewer robberies and burglaries',3]];
+$('ewts').innerHTML=EW.map(function(w){return '<label>'+w[1]+': <b id="ev_'+w[0]+'">'+w[2]+'</b><input type="range" min="0" max="5" value="'+w[2]+'" id="e_'+w[0]+'"></label>';}).join('');
+function rankSpain(){
+  var weights={}, n=0; EW.forEach(function(w){ weights[w[0]]=+$('e_'+w[0]).value; n+=weights[w[0]]; });
+  if(!n) return 'Give at least one measure a weight above 0.';
+  var col={price:1,winter:3,summer:4,crime:5}, range={};
+  Object.keys(col).forEach(function(k){ var v=ESP.map(function(q){return q[col[k]];}).filter(function(x){return x!==null;}); range[k]=[Math.min.apply(null,v),Math.max.apply(null,v)]; });
+  return ESP.map(function(q){ var t=0; EW.forEach(function(w){ var k=w[0], v=q[col[k]]; t+=(v===null?50:100*(range[k][1]-v)/(range[k][1]-range[k][0]))*weights[k]; });
+    return {q:q,score:t/n}; }).sort(function(x,y){return y.score-x.score;});
+}
+$('ego').onclick=function(){
+  var res=rankSpain(); if(typeof res==='string'){ $('eerr').textContent=res; return; } $('eerr').textContent='';
+  var f=function(v){return v===null?'No data':Math.round(v).toLocaleString('en-US');}, eur=FX.EMU?FX.EMU[0]:null;
+  $('eout').innerHTML='<div style="overflow-x:auto"><table><tr><th>Province</th><th>Score</th><th>Home price per m²</th><th>90 m² home</th><th>Price change, 1 year</th><th>Heating need</th><th>Cooling need</th><th>Robberies and burglaries</th></tr>'+
+    res.map(function(r,i){ var q=r.q, home=q[1]*90; return '<tr><td>'+(i+1)+'. '+q[0]+'</td><td>'+Math.round(r.score)+'</td><td>€'+f(q[1])+'</td><td>'+(eur?usd(home/eur):'€'+f(home))+'</td><td>+'+q[2]+'%</td><td>'+f(q[3])+'</td><td>'+f(q[4])+'</td><td>'+f(q[5])+'</td></tr>'; }).join('')+'</table></div>';
+};
+// Estate documents. Nothing here is sent or stored.
+(function(){
+var names=STATES.map(function(s){return s[0];});
+$('wl_state').innerHTML='<option value="">Choose a state</option>'+names.map(function(n){return '<option>'+n+'</option>';}).join('');
+var CP=['Arizona','California','Idaho','Louisiana','Nevada','New Mexico','Texas','Washington','Wisconsin'];
+var H=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var val=function(i){return $(i).value.trim().replace(/\s+/g,' ');};
+var lines=function(i){return $(i).value.split('\n').map(function(x){return x.trim();}).filter(Boolean);};
+var list=function(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];};
+var BLANK='____________________';
+
+var semi=function(i,n){ return lines(i).map(function(l){ var p=l.split(';').map(function(x){return x.trim();}); while(p.length<n) p.push(''); return p; }); };
+function read(){
+  var doc=$('wl_doc').value;
+  var w={doc:doc,state:$('wl_state').value,name:val('wl_name'),city:val('wl_city'),county:val('wl_county'),married:$('wl_married').value==='yes',
+    spouse:val('wl_spouse'),minors:lines('wl_minors'),adults:lines('wl_adults'),guard:val('wl_guard'),guard2:val('wl_guard2'),
+    exec:val('wl_exec'),exec2:val('wl_exec2'),succ:val('wl_succ'),succ2:val('wl_succ2'),assets:lines('wl_assets'),rest:$('wl_rest').value,backup:val('wl_backup'),
+    pet:val('wl_pet'),petsum:+$('wl_petsum').value||0,omit:lines('wl_omit'),flags:{},gifts:[],named:[],
+    agent:val('wl_agent'),aphone:val('wl_aphone'),agent2:val('wl_agent2'),give:$('wl_give').value==='yes',life:$('wl_life').value,tube:$('wl_tube').value,organ:$('wl_organ').value,hipaa:lines('wl_hipaa'),care:lines('wl_care'),
+    bene:semi('wl_bene',3),dexec:val('wl_dexec'),accts:semi('wl_accts',2),vault:val('wl_vault'),
+    funeral:lines('wl_funeral'),tell:lines('wl_tell'),where:lines('wl_where'),notes:lines('wl_notes'),msg:lines('wl_msg')};
+  w.kids=w.minors.concat(w.adults);
+  [].forEach.call(document.querySelectorAll('.wflag'),function(c){ if(c.checked) w.flags[c.value]=1; });
+  if(!w.state) return 'Choose the state you live in.';
+  if(!w.name||!w.city||!w.county) return 'Fill in your name, city and county.';
+  if(doc==='poa'||doc==='health'){
+    if(!w.agent) return 'Name your agent.';
+    if(w.agent===w.name) return 'Your agent has to be someone other than you.';
+  }
+  if(doc==='bene'&&!w.bene.length) return 'List at least one account or policy.';
+  if(doc==='bene'&&w.bene.some(function(b){return !b[0]||!b[1];})) return 'Each line needs an account and a first choice, separated by a semicolon.';
+  if(doc==='digital'){
+    if(!w.dexec) return 'Name the person to handle your digital life.';
+    if(!w.accts.length) return 'List at least one account or device.';
+    if(/(password|passcode|pin|seed phrase|recovery (key|code))\s*(is\b|[:=])/i.test($('wl_accts').value+' '+$('wl_vault').value)) return 'Take the password or code out. This plan says where to find it, never what it is.';
+  }
+  if(doc==='letter'&&!w.funeral.length&&!w.tell.length&&!w.where.length&&!w.notes.length&&!w.msg.length) return 'Fill in at least one part of your letter.';
+  if(doc!=='will'&&doc!=='trust') return w;
+  if(w.married&&!w.spouse) return 'Enter your spouse’s name.';
+  if(doc==='will'&&!w.exec) return 'Name an executor.';
+  if(doc==='will'&&w.minors.length&&!w.guard) return 'Name a guardian for your children under 18.';
+  if(doc==='trust'&&!w.succ) return 'Name who takes over the trust if you cannot.';
+  if(doc==='trust'&&!w.assets.length) return 'List at least one thing you will put in the trust.';
+  if(doc==='trust'&&w.rest==='trust') return 'Choose who receives what the trust holds.';
+  var bad=[];
+  lines('wl_gifts').forEach(function(l){ var i=l.lastIndexOf(':'), a=l.slice(0,i).trim(), b=l.slice(i+1).trim(); if(i<1||!a||!b) bad.push(l); else w.gifts.push([a,b]); });
+  lines('wl_named').forEach(function(l){ var m=l.match(/^(.*?)[,\s]+(\d+(?:\.\d+)?)\s*%$/); w.named.push(m?[m[1].trim(),+m[2]]:[l,null]); });
+  if(bad.length) return 'Write each gift as item: person. Check: '+bad[0];
+  if(w.rest==='spouse'&&!w.married) return 'You are not married: choose your children, or people you name.';
+  if(w.rest==='kids'&&!w.kids.length) return 'You listed no children: choose people you name.';
+  if(w.rest==='named'){
+    if(!w.named.length) return 'List who gets what is left.';
+    var none=w.named.every(function(n){return n[1]===null;});
+    if(!none){
+      if(w.named.some(function(n){return n[1]===null;})) return 'Give every named person a percentage, or none of them.';
+      var t=w.named.reduce(function(a,n){return a+n[1];},0);
+      if(Math.abs(t-100)>0.01) return 'The percentages add up to '+t+'%. They need to add up to 100%.';
+    }
+  }
+  return w;
+}
+
+var trustName=function(w){ return 'The '+w.name+' Revocable Living Trust'; };
+// Who receives what is left. lead is "I give" in a will and "The trustee shall distribute" in a trust.
+function residue(w,lead){
+  var mid=lead==='I give'?lead:'the trustee shall distribute';
+  var res=['“What is left” means all the rest of '+(lead==='I give'?'my property of every kind, wherever it is.':'the trust property.')];
+  var stirpes=' in equal shares, per stirpes (the share of a child who has died goes to that child’s own descendants)';
+  if(w.rest==='trust'){ return res.concat([lead+' what is left to the trustee of '+trustName(w)+', to be added to that trust and distributed under its terms as they stand at my death.','If that trust no longer exists at my death, I give what is left to my heirs under the intestacy laws of '+w.state+'.']); }
+  if(w.rest==='spouse'){ res.push(lead+' what is left to my spouse, if my spouse survives me.'); if(w.kids.length) res.push('If my spouse does not survive me, '+mid+' it to my children'+stirpes+'.'); }
+  else if(w.rest==='kids') res.push(lead+' what is left to my children'+stirpes+'.');
+  else {
+    var eq=w.named[0][1]===null;
+    res.push(lead+' what is left as follows'+(eq&&w.named.length>1?', in equal shares':'')+': '+w.named.map(function(n){return (eq?'':n[1]+'% to ')+n[0];}).join('; ')+'.');
+    res.push('If one of them does not survive me (or, for an organization, no longer exists), that share goes to the others in proportion to their shares.');
+  }
+  res.push((w.backup?'If no one named above survives me, '+mid+' what is left to '+w.backup+'. If that gift also fails, what is left passes':'If no one named above survives me, what is left passes')+' to my heirs under the intestacy laws of '+w.state+'.');
+  return res;
+}
+function family(w){
+  var f=[w.married?'I am married to '+w.spouse+'. In this document, “my spouse” means that person.':'I am not married.'];
+  f.push(w.kids.length?(w.kids.length>1?'My children are ':'My child is ')+list(w.kids)+'. “My children” includes any child born to or adopted by me after I sign.':'I have no children. If a child is born to or adopted by me after I sign, that child is treated as my child.');
+  return f;
+}
+
+function build(w){
+  var st=w.state, S=[], add=function(t,ps){ S.push([t,ps]); };
+  add('Earlier wills',['I revoke all wills and codicils that I made before this one.']);
+  add('My family',family(w));
+  add('Debts, expenses and taxes',['My executor shall pay my legally enforceable debts, funeral expenses, costs of administering my estate and any death taxes from what is left after the specific gifts, to the extent the law permits.']);
+  if(w.gifts.length) add('Specific gifts',w.gifts.map(function(g){return 'I give '+g[0]+' to '+g[1]+', if '+g[1]+' survives me. If not, this gift becomes part of what is left.';}));
+  add('Everything that is left',residue(w,'I give'));
+  add('Survival',['A person must outlive me by 120 hours to be treated as surviving me.']);
+  if(w.minors.length) add('Children under 18',[
+    'If a child of mine is under 18 and has no surviving parent able to care for that child, I appoint '+w.guard+' as guardian of the child and of the child’s property.'+(w.guard2?' If '+w.guard+' cannot or will not serve, I appoint '+w.guard2+'.':'')]);
+  add('Gifts to young people',['My executor may give any share that passes to a person under 21 to a custodian for that person under the Uniform Transfers to Minors Act or similar law of '+st+', to be held until age 21 or the latest age that law allows if lower. My executor may name the custodian.']);
+  add('Executor',[
+    'I appoint '+w.exec+' as executor (also called personal representative) of this will.'+(w.exec2?' If '+w.exec+' cannot or will not serve, I appoint '+w.exec2+'.':''),
+    'No executor named here needs to post a bond, to the extent the law permits.',
+    'My executor has every power the law of '+st+' gives an executor, and may without court approval, where the law permits, keep, sell, lease or exchange property, pay or settle claims, and distribute property in kind or in money.']);
+  add('Digital accounts and files',['My executor may access, manage, copy, close and distribute my online accounts, digital assets and electronic communications, to the fullest extent the law permits.']);
+  if(w.pet) add('My pets',['I give any pets I own at my death to '+w.pet+'.'+(w.petsum?' I also give '+w.pet+' $'+w.petsum.toLocaleString('en-US')+', if '+w.pet+' accepts the pets, and ask that it be used for their care.':'')]);
+  if(w.omit.length) add('People I am leaving out',['I intentionally make no gift in this will to '+list(w.omit)+'. This is not an oversight.']);
+  add('General',['If any part of this will is not valid, the rest still applies. The law of '+st+' governs this will. Headings are for convenience only. I have made no contract not to change or revoke this will.']);
+  return S;
+}
+
+function sigLine(label){ return '<p class="wsig">'+BLANK+BLANK+'<br>'+label+'</p>'; }
+function draftHTML(w){
+  var st=w.state, la=st==='Louisiana';
+  var h='<h3>Last Will and Testament of '+H(w.name)+'</h3><p>I, '+H(w.name)+', of '+H(w.city)+', '+H(w.county)+(la?' Parish':st==='Alaska'||st==='District of Columbia'?'':' County')+', '+H(st)+', declare that this is my last will. I am at least 18 years old and of sound mind, and I make this will freely.</p>';
+  build(w).forEach(function(s,i){ h+='<h4>'+(i+1)+'. '+s[0]+'</h4>'+s[1].map(function(p){return '<p>'+H(p)+'</p>';}).join(''); });
+  if(la){
+    h+='<div class="wkeep"><h4>Signature</h4><p>Signed on ______ day of ______________, 20____.</p>'+sigLine(H(w.name)+', testator')+
+      '<p>In our presence the testator has declared or signified that this instrument is the testator’s testament and has signed each separate page.</p>'+
+      sigLine('Witness 1 (signature and printed name)')+sigLine('Witness 2 (signature and printed name)')+sigLine('Notary public (signature, printed name and notary number)')+'</div>';
+  } else {
+    h+='<div class="wkeep"><h4>Signature</h4><p>I sign this will on ______ day of ______________, 20____, at '+BLANK+'.</p>'+sigLine(H(w.name)+', testator')+
+      '<h4>Witnesses</h4><p>On the date above, '+H(w.name)+' told us that this is their will and signed it in our presence. We sign as witnesses in that person’s presence and in the presence of each other. We believe the testator is at least 18, of sound mind and acting freely. Each of us is at least 18 and receives nothing under this will. We declare under penalty of perjury that this is true.</p>'+
+      sigLine('Witness 1: signature')+sigLine('Printed name and address')+sigLine('Witness 2: signature')+sigLine('Printed name and address')+'</div>';
+  }
+  return h;
+}
+
+function signHTML(w){
+  var st=w.state, a=['Print it and read every line. Do not sign yet.'];
+  if(st==='Louisiana') a.push('Louisiana requires a <b>notary and two witnesses</b>, all present together.','Say that this is your will. Sign at the end <b>and on every other page</b> while the notary and witnesses watch.','The witnesses and notary then sign in front of you and each other. Date it.');
+  else {
+    if(st==='Pennsylvania') a.push('Pennsylvania does not usually require witnesses, but use <b>two</b> anyway: it makes the will much easier to prove.');
+    else a.push(H(st)+' requires <b>two witnesses</b>.'+(st==='Colorado'||st==='North Dakota'?' It also allows a notary instead, but two witnesses is safer if you ever move.':''));
+    a.push('Pick witnesses who are adults and get nothing under the will, and are not married to anyone who does.','Everyone stays in the same room. Say “this is my will”, sign it, then each witness signs while you and the other watch. Initial every page.');
+    a.push('Recommended: have a notary there to add a “self-proving affidavit” in your state’s wording, if your state has one. It can spare your witnesses a trip to court.');
+  }
+  a.push('Keep the signed original somewhere safe and dry, and tell your executor where it is. A copy or a scan is usually not enough.','To change it, make and sign a new will. Do not write on the signed one.');
+  return '<h4>How to sign it in '+H(st)+'</h4><ol>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol><p class="muted">Check the current rule: <a href="https://www.justia.com/estate-planning/estate-planning-probate-forms-50-state-resources/wills-forms-50-state-resources/#'+st.toLowerCase().replace(/ /g,'-')+'" target="_blank" rel="noopener">'+H(st)+' will rules on Justia</a>.</p>';
+}
+
+function warnings(w){
+  var st=w.state, a=[], see=[];
+  if(st==='Louisiana') see.push('Louisiana law reserves part of an estate for children who are 23 or younger, or permanently unable to care for themselves. This draft does not work out that share.');
+  if(w.married&&CP.indexOf(st)>=0) a.push(st+' is a community property state: you can only give away your own half of what you and your spouse acquired together.');
+  if(w.married&&w.rest!=='spouse') see.push('You are leaving what is left to someone other than your spouse. In most states a spouse can still claim a share.');
+  if(w.omit.length) a.push('Leaving someone out has limits: a spouse usually cannot be cut off, and children under 18 are owed support.');
+  if(st==='Florida') a.push('Florida only lets an executor who lives outside the state serve if they are a close relative (or married to one).');
+  if(ESTATE[st]&&w.flags.big) see.push(st+' has its own estate tax, starting around $'+ESTATE[st].toLocaleString('en-US')+'.');
+  else if(w.flags.big) a.push('With this much, check whether beneficiaries, a trust or taxes need attention.');
+  if(w.flags.blend) see.push('Blended families: leaving everything to a spouse can cut your own children out. Stepchildren get nothing unless you name them.');
+  if(w.flags.needs) see.push('An outright gift can end someone’s government benefits. Ask about a special needs trust.');
+  if(w.flags.biz) see.push('A business needs a succession plan that a simple will does not give.');
+  if(w.flags.abroad) see.push('Other countries may apply their own inheritance rules, including shares reserved for family. Get advice where the property is or where you will live.');
+  if(w.flags.fight) see.push('If a challenge is likely, a lawyer-supervised signing is much harder to attack.');
+  a.push('Retirement accounts, life insurance, payable-on-death accounts and jointly owned property usually pass outside your will or trust. Check the beneficiary names on each one.');
+  return (see.length?'<div class="card warn"><b>Have a lawyer review this draft before you sign it:</b><ul>'+see.map(function(x){return '<li>'+H(x)+'</li>';}).join('')+'</ul></div>':'')+
+    '<ul class="muted">'+a.map(function(x){return '<li>'+H(x)+'</li>';}).join('')+'</ul>';
+}
+
+// Shared pieces for the other documents.
+var P=function(a){return a.map(function(p){return '<p>'+H(p)+'</p>';}).join('');};
+var sections=function(S){return S.map(function(s,i){ return '<h4>'+(i+1)+'. '+s[0]+'</h4>'+P(s[1]); }).join('');};
+var opening=function(w){ return H(w.name)+', of '+H(w.city)+', '+H(w.county)+(w.state==='Louisiana'?' Parish':w.state==='Alaska'||w.state==='District of Columbia'?'':' County')+', '+H(w.state); };
+var witnesses=function(statement){ return '<h4>Witnesses</h4><p>'+statement+'</p>'+sigLine('Witness 1: signature and date')+sigLine('Printed name and address')+sigLine('Witness 2: signature and date')+sigLine('Printed name and address'); };
+var notary=function(who){ return '<h4>Notary</h4><p>State of ______________, County of ______________</p><p>On ______________, 20____, before me appeared '+who+', known to me or satisfactorily identified, who signed this document and acknowledged doing so freely. (If your state requires its own certificate wording, the notary uses that instead.)</p>'+sigLine('Notary public: signature, printed name, seal and commission expiry'); };
+var title=function(t,w){ return '<h3>'+t+' of '+H(w.name)+'</h3>'; };
+var table=function(head,rows){ return '<div style="overflow-x:auto"><table class="wtab"><tr>'+head.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+H(x)+'</td>';}).join('')+'</tr>';}).join('')+'</table></div>'; };
+
+function trustHTML(w){
+  var st=w.state, S=[], add=function(t,ps){S.push([t,ps]);};
+  add('The trust',['I create '+trustName(w)+'. I am its settlor (the person who makes it) and its first trustee (the person who manages it).']);
+  add('My family',family(w));
+  add('Trust property',['I transfer to the trustee the property listed in Schedule A, and any property later titled in the name of the trust or made payable to it.']);
+  add('I can change or end it',['While I am alive and have capacity, I may amend or revoke this trust, in whole or part, by a signed and notarized writing, and may take any property out of it.']);
+  add('While I am alive',['The trustee shall pay to me or use for me as much of the income and principal as I direct.','If I cannot manage my affairs, the trustee shall use the trust property for my health, support and comfort and that of people who depend on me.']);
+  add('Who takes over',['If I die, resign or cannot manage my affairs, '+w.succ+' becomes trustee.'+(w.succ2?' If '+w.succ+' cannot or will not serve, '+w.succ2+' becomes trustee.':''),'I am treated as unable to manage my affairs when a licensed physician who has examined me says so in writing, or a court does. A successor trustee needs no bond, to the extent the law permits.']);
+  var death=['This trust cannot be changed after my death. The trustee shall pay my debts, funeral and administration expenses and death taxes to the extent the law requires or my estate cannot.'];
+  w.gifts.forEach(function(g){ death.push('The trustee shall give '+g[0]+' to '+g[1]+', if '+g[1]+' survives me. If not, it becomes part of what is left.'); });
+  add('At my death',death);
+  add('Everything that is left',residue(w,'The trustee shall distribute'));
+  add('Survival',['A person must outlive me by 120 hours to be treated as surviving me.']);
+  add('Young beneficiaries',['The trustee may keep the share of a person under 21 in trust, spending it for that person’s health, education and support, and shall pay what remains at age 21. The trustee may instead give it to a custodian under the Uniform Transfers to Minors Act or similar law of '+st+'.']);
+  if(w.omit.length) add('People I am leaving out',['I intentionally provide nothing for '+list(w.omit)+'. This is not an oversight.']);
+  add('Trustee powers',['The trustee has every power the law of '+st+' gives a trustee, and may without court approval keep, invest, sell, lease, borrow against or distribute trust property, hire advisers and pay them reasonably, and manage digital assets.']);
+  add('Protection from creditors of beneficiaries',['To the extent the law permits, a beneficiary other than me may not sell or pledge an interest in this trust before receiving it, and it is not subject to that beneficiary’s creditors.']);
+  add('General',['The law of '+st+' governs this trust. If any part is not valid, the rest still applies.']);
+  var h=title('Revocable Living Trust',w)+'<p>This trust is made on ______________, 20____, by '+opening(w)+'.</p>'+sections(S)+
+    '<div class="wkeep"><h4>Signature</h4>'+sigLine(H(w.name)+', settlor and trustee')+witnesses(H(w.name)+' signed this trust in our presence, and we sign in that person’s presence and each other’s. Each of us is at least 18 and receives nothing under it.')+notary(H(w.name))+'</div>';
+  h+='<div class="wkeep"><h4>Schedule A: trust property</h4><ol>'+w.assets.map(function(a){return '<li>'+H(a)+'</li>';}).join('')+'</ol></div>';
+  h+='<div class="wkeep"><h4>Certificate of trust (to show banks and others, in place of the whole trust)</h4>'+P([trustName(w)+' exists under a trust dated ______________, 20____, governed by the law of '+st+'.','Settlor and current trustee: '+w.name+'. Successor trustee: '+w.succ+'.','The trust is revocable by the settlor. The trustee has power to hold, sell, borrow against and transfer trust property. The trust has not been revoked or amended in a way that makes this certificate wrong.','Title property as: “'+w.name+', Trustee of '+trustName(w)+' dated ______________”.'])+sigLine(H(w.name)+', trustee')+notary(H(w.name))+'</div>';
+  return h;
+}
+
+var NOFORM={'New York':'New York only accepts a power of attorney that carries the state’s own warning wording and signing ceremony (General Obligations Law 5-1501B).','New Hampshire':'New Hampshire requires a signed disclosure statement in the state’s wording with a general power of attorney.','Pennsylvania':'Pennsylvania calls for a signed notice and an agent’s acknowledgment in the state’s wording.'};
+var CANOTICE=['A durable power of attorney is an important legal document. By signing the durable power of attorney, you are authorizing another person to act for you, the principal. Before you sign this durable power of attorney, you should know these important facts:','Your agent (attorney-in-fact) has no duty to act unless you and your agent agree otherwise in writing.','This document gives your agent the powers to manage, dispose of, sell, and convey your real and personal property, and to use your property as security if your agent borrows money on your behalf. This document does not give your agent the power to accept or receive any of your property, in trust or otherwise, as a gift, unless you specifically authorize the agent to accept or receive a gift.','Your agent will have the right to receive reasonable payment for services provided under this durable power of attorney unless you provide otherwise in this power of attorney.','The powers you give your agent will continue to exist for your entire lifetime, unless you state that the durable power of attorney will last for a shorter period of time or unless you otherwise terminate the durable power of attorney. The powers you give your agent in this durable power of attorney will continue to exist even if you can no longer make your own decisions respecting the management of your property.','You can amend or change this durable power of attorney only by executing a new durable power of attorney or by executing an amendment through the same formalities as an original. You have the right to revoke or terminate this durable power of attorney at any time, so long as you are competent.','This durable power of attorney must be dated and must be acknowledged before a notary public or signed by two witnesses. If it is signed by two witnesses, they must witness either (1) the signing of the power of attorney or (2) the principal’s signing or acknowledgment of his or her signature. A durable power of attorney that may affect real property should be acknowledged before a notary public so that it may easily be recorded.','You should read this durable power of attorney carefully. When effective, this durable power of attorney will give your agent the right to deal with property that you now have or might acquire in the future. The durable power of attorney is important to you. If you do not understand the durable power of attorney, or any provision of it, then you should obtain the assistance of an attorney or other qualified person.'];
+var CAAGENT=['By acting or agreeing to act as the agent (attorney-in-fact) under this power of attorney you assume the fiduciary and other legal responsibilities of an agent. These responsibilities include:','1. The legal duty to act solely in the interest of the principal and to avoid conflicts of interest.','2. The legal duty to keep the principal’s property separate and distinct from any other property owned or controlled by you.','You may not transfer the principal’s property to yourself without full and adequate consideration or accept a gift of the principal’s property unless this power of attorney specifically authorizes you to transfer property to yourself or accept a gift of the principal’s property. If you transfer the principal’s property to yourself without specific authorization in the power of attorney, you may be prosecuted for fraud and/or embezzlement. If the principal is 65 years of age or older at the time that the property is transferred to you without authority, you may also be prosecuted for elder abuse under Penal Code Section 368. In addition to criminal prosecution, you may also be sued in civil court.','I have read the foregoing notice and I understand the legal and fiduciary duties that I assume by acting or agreeing to act as the agent (attorney-in-fact) under the terms of this power of attorney.'];
+
+function poaHTML(w){
+  var st=w.state, ca=st==='California', S=[], add=function(t,ps){S.push([t,ps]);};
+  add('My agent',['I appoint '+w.agent+(w.aphone?' (phone '+w.aphone+')':'')+' as my agent (attorney-in-fact).'+(w.agent2?' If '+w.agent+' cannot or will not serve, I appoint '+w.agent2+'.':'')]);
+  add('Durable and effective now',['This power of attorney takes effect when I sign it. It is durable: it is not affected by my later incapacity or disability, or by the passage of time.']);
+  add('What my agent may do',['My agent may act for me in all financial and property matters that the law of '+st+' allows an agent to handle, including: banking; investments; real estate (buying, selling, leasing, mortgaging); personal property; insurance and annuities; retirement plans; taxes; government benefits; business interests; bills and debts; legal claims; digital assets; and hiring people to help me.']);
+  add('What my agent may not do',['My agent may not make or change my will, vote in public elections for me, or make healthcare decisions under this document.','My agent may not create, amend or revoke a trust, change beneficiary designations or survivorship rights, or give up my rights to a spouse’s or family member’s estate.',w.give?'My agent may make gifts only to my family members and to charities I have supported, in amounts consistent with my past giving, not above the federal annual gift tax exclusion for each person in a year, and only if my own needs stay provided for. My agent may receive such a gift only on the same footing as others in the same relation to me.':'My agent may not make gifts of my property, to anyone, including the agent.']);
+  add('My agent’s duties',['My agent shall act in my best interest and good faith, within this authority, keep my property separate from their own, keep records of what they do, and account to me, or to a court, conservator or personal representative, on request.','My agent is reimbursed reasonable expenses and serves without pay unless I agree otherwise in writing.']);
+  add('People who rely on this',['Anyone may rely on a copy of this document and on my agent’s statement that it is in force, until that person learns it has ended.']);
+  add('Ending it and court appointments',['I may revoke this power of attorney in writing at any time while I have capacity. It ends at my death. I revoke earlier general financial powers of attorney I have signed.','If a court needs to appoint a conservator or guardian of my property, I nominate my agent.']);
+  var h=title('Durable Financial Power of Attorney',w);
+  if(ca) h+='<div style="font-weight:bold"><h4>Notice to Person Executing Durable Power of Attorney</h4>'+P(CANOTICE)+'</div>';
+  h+='<p>I, '+opening(w)+' (the principal), make this durable power of attorney.</p>'+sections(S)+
+    '<div class="wkeep"><h4>Signature</h4><p>Signed on ______ day of ______________, 20____.</p>'+sigLine(H(w.name)+', principal')+witnesses(H(w.name)+' signed this document, or acknowledged the signature, in our presence, and appeared to understand it and to act freely. Each of us is at least 18, is not the agent or a relative of the agent or the principal, and takes nothing from the principal’s estate.')+notary(H(w.name)+' and the two witnesses, who swore to the statement above,')+'</div>';
+  h+='<div class="wkeep">'+(ca?'<div style="font-weight:bold"><h4>Notice to Person Accepting the Appointment as Attorney-in-Fact</h4>'+P(CAAGENT)+'</div>':'<h4>Agent’s acceptance</h4><p>I accept this appointment and the duties that come with it.</p>')+sigLine(H(w.agent)+', agent: signature and date')+'</div>';
+  return h;
+}
+
+function healthHTML(w){
+  var st=w.state, S=[], add=function(t,ps){S.push([t,ps]);};
+  add('My healthcare agent',['I appoint '+w.agent+(w.aphone?' (phone '+w.aphone+')':'')+' as my healthcare agent (proxy).'+(w.agent2?' If '+w.agent+' is not available or willing, I appoint '+w.agent2+'.':'')]);
+  add('When and what my agent decides',['My agent may make any healthcare decision for me when a physician determines that I cannot make or communicate it myself, including consenting to, refusing or stopping any treatment, choosing doctors and facilities, and arranging care, to the extent the law of '+st+' permits.','My agent shall follow this document and my known wishes, and otherwise act in my best interest. I keep the right to make my own decisions as long as I can.']);
+  var life={stop:'I do not want treatment that only prolongs my dying or keeps me permanently unconscious. I want comfort care.',keep:'I want treatment that keeps me alive as long as reasonably possible within accepted medical standards.',agent:'I leave decisions about life-prolonging treatment to my agent.'};
+  var tube={no:'In that situation I do not want food or water given by tube or IV.',yes:'In that situation I want food and water given by tube or IV.',agent:'My agent decides about food and water by tube or IV.'};
+  add('End-of-life care (living will)',['If I have a terminal condition, or am permanently unconscious, with no reasonable hope of recovery:',life[w.life],tube[w.tube],'In every case I want treatment to relieve pain and discomfort, even if it may shorten my life.']);
+  add('Organ and tissue donation',[{yes:'I donate any needed organs and tissues for transplant, therapy or research.',no:'I do not wish to donate my organs or tissues.',agent:'My agent decides about organ and tissue donation.'}[w.organ]]);
+  if(w.care.length) add('Other wishes',w.care);
+  var who=[w.agent].concat(w.agent2?[w.agent2]:[],w.hipaa);
+  add('HIPAA authorization (release of medical information)',['I authorize every doctor, hospital, pharmacy, insurer and other healthcare provider to disclose all of my health information, including records about mental health, substance use, HIV and genetic testing where the law allows this form to cover them, to: '+list(who)+'.','Purpose: to let them take part in decisions about my care, payment and affairs. My agent is my personal representative under HIPAA, effective now.','This authorization lasts until two years after my death or until I revoke it in writing. Revoking it does not affect disclosures already made. My treatment and benefits do not depend on signing it. Information disclosed may be shared again by the recipient and then no longer protected by HIPAA.']);
+  add('General',['A copy of this document is as good as the original. It replaces any earlier healthcare directive or healthcare power of attorney I signed. I may revoke it at any time in any way the law allows.']);
+  return title('Advance Healthcare Directive',w)+'<p>I, '+opening(w)+', make this directive.</p>'+sections(S)+
+    '<div class="wkeep"><h4>Signature</h4><p>Signed on ______ day of ______________, 20____.</p>'+sigLine(H(w.name))+witnesses(H(w.name)+' is known to us, signed this directive in our presence, and appeared to be of sound mind and acting freely. Each of us is at least 19; is not the agent; is not related to the signer by blood, marriage or adoption; is not entitled to any part of the signer’s estate; is not the signer’s healthcare provider or an employee of one or of their care facility; and is not responsible for paying for their care.')+notary(H(w.name)+' and the two witnesses')+'</div>';
+}
+
+function beneHTML(w){
+  return title('Beneficiary Designations',w)+'<p>A record of who should receive each account or policy. <b>This page changes nothing by itself:</b> each company pays whoever is named on its own form.</p>'+
+    table(['Account','First','Backup','Filed'],w.bene.map(function(b){return [b[0],b[1],b[2]||'NONE NAMED',''];}))+'<p>Reviewed on ______________, 20____.</p>'+sigLine(H(w.name));
+}
+function digitalHTML(w){
+  return title('Digital Estate Plan',w)+P(['I name '+w.dexec+' to handle my digital accounts, devices and files. My executor, trustee and agent may give this person access, to the fullest extent the law permits.','Sign-in details are kept here: '+(w.vault||'______________')+'. This document holds no passwords.'])+
+    table(['Account or device','What should happen'],w.accts.map(function(a){return [a[0],a[1]||''];}))+'<div class="wkeep"><p>Signed on ______________, 20____.</p>'+sigLine(H(w.name))+'</div>';
+}
+function letterHTML(w){
+  var S=[];
+  [['Funeral and remains',w.funeral],['People to tell',w.tell],['Where things are',w.where],['Care notes',w.notes],['A message from me',w.msg]].forEach(function(x){ if(x[1].length) S.push(x); });
+  return title('Letter of Intent',w)+'<p>To my family and executor. This letter explains my wishes. It is not a will and does not change who inherits.</p>'+sections(S)+'<div class="wkeep"><p>Written on ______________, 20____.</p>'+sigLine(H(w.name))+'</div>';
+}
+
+var JUSTIA='https://www.justia.com/estate-planning/';
+var link=function(u,t){ return '<p class="muted">'+t+': <a href="'+u+'" target="_blank" rel="noopener">Justia</a>.</p>'; };
+var how=function(t,a){ return '<h4>'+t+'</h4><ol>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>'; };
+function signOther(w){
+  var st=w.state, keep='Keep the signed original somewhere safe, and tell the people named where it is.', slug=st.toLowerCase().replace(/ /g,'-');
+  if(w.doc==='trust') return how('How to make it work in '+H(st),['Read every line. Sign in front of a <b>notary and two witnesses</b> who get nothing under the trust.','<b>Move property into it.</b> A trust controls only what is titled to it: new deed for real estate, new titles on bank and investment accounts. An empty trust does nothing.','Make a will too, choosing “My living trust” for what is left. It catches anything you missed and can name a guardian for children.',keep])+link(JUSTIA+'trusts/','Background on trusts');
+  if(w.doc==='poa') return how('How to sign it in '+H(st),['Read every line. This gives real power over your money: name only someone you fully trust.','Sign in front of a <b>notary and two witnesses</b>. Witnesses must not be the agent or related to the agent or to you. More than some states ask, so that it holds up in other states too.',st==='Arizona'?'Arizona also needs the witness’s sworn statement before the notary: make sure the notary certifies the witnesses’ signatures.':'If your agent will sell or mortgage real estate, record it with the county.','Ask your bank and brokerage whether they also want their own form. Give your agent a copy.',keep])+link(JUSTIA+'power-of-attorney/power-of-attorney-laws-50-state-survey/','Check '+H(st)+'’s current rule');
+  if(w.doc==='health') return how('How to sign it in '+H(st),['Talk it through with your agent first.','Sign in front of <b>two witnesses and a notary</b>, all together. Follow the witness limits printed above the witness lines.','If you live in a nursing home or are a hospital patient, ask staff about extra witness rules before signing.','Give copies to your agent, backup and doctor, and carry their numbers with you.'])+link(JUSTIA+'estate-planning-probate-forms-50-state-resources/forms-for-advance-directives-living-wills/#'+slug,'Official '+H(st)+' forms and rules');
+  if(w.doc==='bene') return how('What to do next',['Ask each company for its beneficiary form, or change it in your online account. Write the date under “Filed”.','Check again after a marriage, divorce, birth or death.']);
+  if(w.doc==='digital') return how('What to do next',['Turn on each service’s own setting, which can override this plan: Apple Legacy Contact, Google Inactive Account Manager, Facebook legacy contact.','Print, sign and date it, keep it with your will, and give your digital person a copy.','Keep passwords in a password manager or a sealed record, not in this document or your will.']);
+  return how('What to do next',['Print, sign and date it, and keep it with your will.','Tell your executor where it is. Funeral wishes are read early, often before a will is opened.']);
+}
+function warnOther(w){
+  var st=w.state, a=[], see=[];
+  if(w.doc==='trust') return warnings(w);
+  if(w.doc==='poa'){
+    if(st==='Delaware') a.push('Delaware has an optional notice form signed at the front. Without it your agent may have to prove the document is valid if challenged.');
+    if(w.give) see.push('Gift powers are the most abused part of a power of attorney, and can affect Medicaid eligibility and taxes.');
+  }
+  if(w.doc==='health'&&['Alabama','District of Columbia','Indiana','Kansas','Kentucky','Minnesota','Nevada','New Hampshire','Ohio','Oregon','South Carolina','Texas','Utah','Vermont','Wisconsin'].indexOf(st)>=0)
+    a.push(st+' has, or has had, its own required form or notice for some healthcare directives. Also complete the official state form (link below), using your answers here.');
+  if(w.doc==='bene'){
+    if(w.bene.some(function(b){return !b[2];})) a.push('Some accounts have no backup. If your first choice dies before you, the money may go to your estate.');
+    a.push('For a 401(k) or other employer plan, a married person usually needs the spouse’s written, witnessed consent to name anyone else.');
+    a.push('Do not name a child under 18 directly: the money can be held up in court. Name a trust or a custodian.');
+    a.push('Naming someone who receives disability benefits can end those benefits. Ask about a special needs trust.');
+  }
+  return (see.length?'<div class="card warn"><b>Have a lawyer review this before you sign it:</b><ul>'+see.map(function(x){return '<li>'+H(x)+'</li>';}).join('')+'</ul></div>':'')+(a.length?'<ul class="muted">'+a.map(function(x){return '<li>'+H(x)+'</li>';}).join('')+'</ul>':'');
+}
+
+var MAKE={will:draftHTML,trust:trustHTML,poa:poaHTML,health:healthHTML,bene:beneHTML,digital:digitalHTML,letter:letterHTML};
+var LABEL={will:'Will',trust:'Revocable living trust',poa:'Power of attorney',health:'Healthcare directive',bene:'Beneficiary designations',digital:'Digital estate plan',letter:'Letter of intent'};
+function pick(){
+  var d=$('wl_doc').value;
+  [].forEach.call($('wcard').querySelectorAll('[data-d]'),function(e){ e.style.display=e.getAttribute('data-d').split(' ').indexOf(d)>=0?'':'none'; });
+}
+$('wl_doc').addEventListener('change',function(){ pick(); $('wres').hidden=true; $('werr').textContent=''; });
+pick();
+
+var last=null;
+$('wgo').onclick=function(){
+  var w=read();
+  if(typeof w==='string'){ $('werr').textContent=w; $('wres').hidden=true; return; }
+  $('werr').textContent=''; last=w;
+  var blocked=w.doc==='poa'&&NOFORM[w.state];
+  $('wbtns').style.display=$('wdraft').style.display=blocked?'none':'';
+  if(blocked){ $('wwarn').innerHTML='<div class="card warn"><b>Use '+H(w.state)+'’s own form for this one.</b> '+H(NOFORM[w.state])+' A general draft could be rejected, so none is made here.</div>'; $('wsign').innerHTML=link(JUSTIA+'power-of-attorney/power-of-attorney-laws-50-state-survey/','Find the official '+H(w.state)+' form and rules'); $('wdraft').innerHTML=''; }
+  else { $('wwarn').innerHTML=w.doc==='will'?warnings(w):warnOther(w); $('wsign').innerHTML=w.doc==='will'?signHTML(w):signOther(w); $('wdraft').innerHTML=MAKE[w.doc](w); }
+  $('wres').hidden=false;
+  $('wres').scrollIntoView({block:'start'});
+};
+// A changed answer hides the old draft, so nobody prints a stale one.
+$('wcard').addEventListener('input',function(){ $('wres').hidden=true; $('werr').textContent=''; });
+var DOCCSS='table{border-collapse:collapse}th,td{border:1px solid #888;padding:4px 6px;text-align:left}body{font:12pt Georgia,"Times New Roman",serif;line-height:1.45;color:#000}h3{text-align:center;text-transform:uppercase;font-size:14pt}h4{font-size:12pt;margin:14px 0 4px}.wsig{margin:28px 0 0}.wkeep{page-break-inside:avoid}';
+$('wprint').onclick=function(){
+  var p=$('printwill'); if(!p){ p=document.createElement('div'); p.id='printwill'; p.setAttribute('translate','no'); document.body.appendChild(p); }
+  // The table footer repeats on every printed page, giving a line to sign or initial.
+  p.innerHTML='<table class="wpage"><tfoot><tr><td><p class="wfoot">'+LABEL[last.doc]+' of '+H(last.name)+' &nbsp; '+(last.doc==='will'&&last.state==='Louisiana'?'Testator’s signature':'Initials')+': ______________</p></td></tr></tfoot><tbody><tr><td>'+$('wdraft').innerHTML+'</td></tr></tbody></table>';
+  document.body.classList.add('pw'); window.print();
+};
+window.addEventListener('afterprint',function(){ document.body.classList.remove('pw'); });
+$('wdoc').onclick=function(){
+  var blob=new Blob(['\ufeff<html><head><meta charset="utf-8"><style>'+DOCCSS+'</style></head><body>'+$('wdraft').innerHTML+'</body></html>'],{type:'application/msword'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=last.doc+'-draft.doc'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+};
+})();
 if(window.parent!==window) parent.postMessage({hello:1},'*');
 </script><script>if(window.parent===window){var a=document.createElement('a');a.href='./#retire';a.textContent='← Sovereign Risk Atlas';a.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99;background:#14202e;color:#fff;padding:9px 14px;border-radius:8px;font:600 14px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);}</script></body></html>
