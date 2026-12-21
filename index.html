@@ -94,7 +94,7 @@ var START = [{"key": "debt", "title": "Country Economic Data", "desc": "Debt, re
 function escH(x){ return String(x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function show(k, inner){
   CUR = k; ST.style.display = 'none'; fr.style.display = 'block';
-  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ fr.src = MAPS[i].file + '?v=1797855298' + (inner ? '#'+inner : ''); } }
+  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ fr.src = MAPS[i].file + '?v=1797856718' + (inner ? '#'+inner : ''); } }
   sel.value = k;
   try{ history.replaceState(null,'','#'+k+(inner?'@'+inner:'')); }catch(e){}
 }
