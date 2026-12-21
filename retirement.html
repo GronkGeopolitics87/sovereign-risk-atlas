@@ -9,7 +9,7 @@ input[type=range]{width:100%}.muted{color:#5b6b7d;font-size:13px}button.go{backg
 .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 14px;margin:8px 0 4px;font-size:12px}
 .bar{height:6px;background:#e3e8ee;border-radius:3px}.bar i{display:block;height:6px;border-radius:3px;background:#1b5da8}
 .warn{color:#8a5a00}table{border-collapse:collapse;font-size:12px;width:100%}th,td{text-align:left;padding:5px 8px;border-top:1px solid #e3e8ee;white-space:nowrap}tr.me{background:#eef4fb}ul.todo{list-style:none;padding:0;margin:0}ul.todo li{padding:5px 0;font-size:14px}ul.todo label{color:#14202e;font-size:14px}ul.todo input{display:inline;width:auto}.visa{font-size:13px;margin-top:6px;padding:6px 10px;border-radius:6px;background:#f1f3f6}.visa.ok{background:#e7f4ea}.visa.no{background:#fdf0dc}.err{color:#b3261e;font-size:14px}a.btn{display:inline-block;margin-left:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}.chip{display:flex;align-items:center;gap:6px;border:1px solid #c5cfda;border-radius:999px;padding:7px 13px;background:#fff;color:#14202e;font-size:14px;cursor:pointer}.chip input{margin:0}.chip:has(input:checked){background:#e7eefb;border-color:#1b5da8}
+.tag{font-size:12px;border-radius:999px;padding:2px 9px;background:#fdf0dc;color:#6b4300;margin-left:6px;white-space:nowrap}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}.chip{display:flex;align-items:center;gap:6px;border:1px solid #c5cfda;border-radius:999px;padding:7px 13px;background:#fff;color:#14202e;font-size:14px;cursor:pointer}.chip input{margin:0}.chip:has(input:checked){background:#e7eefb;border-color:#1b5da8}
 summary.card{cursor:pointer;font-size:17px;font-weight:600}
 .wtab th,.wtab td{white-space:normal;border:1px solid #999;vertical-align:top}#wdraft{font-family:Georgia,"Times New Roman",serif;border:1px solid #c5cfda;padding:18px;background:#fff;overflow-wrap:break-word}#wdraft h3{text-align:center;text-transform:uppercase}.wsig{margin:28px 0 0;overflow-wrap:anywhere}
 #printwill{display:none}@media print{body.pw>*{display:none!important}body.pw>#printwill{display:block!important;font:12pt Georgia,"Times New Roman",serif;color:#000}
@@ -69,7 +69,8 @@ body.pw{background:#fff}#printwill table{font:inherit;width:100%}#printwill .wpa
 <label><input type="checkbox" class="wflag" value="biz"> You own a business or part of one</label><br>
 <label><input type="checkbox" class="wflag" value="abroad"> You own property outside the US, or plan to live abroad</label><br>
 <label><input type="checkbox" class="wflag" value="big"> Everything you own, life insurance included, is over $1 million</label><br>
-<label><input type="checkbox" class="wflag" value="fight"> Someone might challenge it</label></p></div>
+<label><input type="checkbox" class="wflag" value="fight"> Someone might challenge it</label><br>
+<label><input type="checkbox" class="wflag" value="eu"> You are a US citizen and may live in Spain or another EU country (adds a choice-of-law clause to a will)</label></p></div>
 <p style="margin:12px 0 8px"><button class="go" id="wgo">Make my draft</button> <span class="err" id="werr" role="alert"></span></p>
 <div id="wres" hidden>
 <div id="wwarn"></div>
@@ -86,6 +87,11 @@ body.pw{background:#fff}#printwill table{font:inherit;width:100%}#printwill .wpa
 <li><label><input type="checkbox"> <b>HIPAA authorisation</b>: who may see your medical records.</label></li>
 <li><label><input type="checkbox"> <b>Beneficiaries</b> on retirement accounts, insurance and bank accounts checked; these usually override a will.</label></li></ul>
 <p class="muted" style="margin:8px 0 0">See an estate planning lawyer if you have a blended family, a dependant with special needs, a business, property in more than one state or country, or an estate large enough to be taxed. A plan to move abroad is another reason: a US will or trust may not work the same way there.</p></div>
+<div class="card" id="spcard"><h2>Retiring to Spain? Check your estate plan</h2>
+<p class="muted" style="margin:0 0 8px">For US citizens. Tap what you have, or plan to have, and what applies to you.</p>
+<p style="margin:0 0 6px"><b>Which documents do you have or plan to have?</b></p><div class="chips" id="spdocs"></div>
+<p style="margin:10px 0 6px"><b>Which of these apply?</b></p><div class="chips" id="spfacts"></div>
+<p style="margin:12px 0 0"><button class="go" id="spgo">Check my plan for Spain</button></p><div id="spout" aria-live="polite"></div></div>
 <div class="card"><h2>Your retirement money (in today's US dollars)</h2><div class="g">
 <label>Your age<input id="age" type="number" min="18" max="100"></label><label>Age you want to retire<input id="ret" type="number" min="18" max="100" value="65"></label>
 <label>Savings and investments now<input id="sav" type="number" min="0" step="1000"></label><label>Added to savings each year until you retire<input id="add" type="number" min="0" step="1000" value="0"></label>
@@ -324,6 +330,42 @@ $('sgo').onclick=function(){
 // Spain by province: [name, house price per m2 in euros, yearly change %, heating degree days, cooling degree days, robberies and home burglaries per 100,000]
 var ESP=[['A Coruña',1749.5,11.9,1282,28,45,105],['Álava',2531.3,7.7,1932,92,59,112],['Albacete',1236.2,13.8,1583,511,53,175],['Alicante',2020.7,14.1,892,598,110,286],['Almería',1492.6,13.9,1006,476,97,151],['Asturias',1798.5,14.0,1682,22,34,77],['Ávila',1167.0,14.3,2155,271,29,198],['Badajoz',1029.0,9.3,1166,613,32,127],['Balearic Islands (Mallorca)',3980.8,13.1,690,517,116,164],['Barcelona',3204.2,9.7,1576,299,371,194],['Bizkaia',3024.7,10.8,1152,103,124,168],['Burgos',1500.1,16.8,2316,93,43,133],['Cáceres',950.5,6.7,1221,658,19,85],['Cádiz',2043.0,15.7,619,555,59,114],['Cantabria',2122.0,14.6,1736,41,41,187],['Castellón',1464.5,14.6,1390,424,78,281],['Ceuta',2214.9,6.5,228,477,168,25],['Ciudad Real',854.2,14.3,1470,689,35,123],['Córdoba',1307.1,10.5,1131,744,48,142],['Cuenca',950.3,9.7,1869,424,31,154],['Gipuzkoa',3514.6,12.8,1290,102,73,213],['Girona',2162.8,9.9,1511,319,146,307],['Granada',1673.3,13.1,1574,428,71,166],['Guadalajara',1755.3,15.8,2287,173,40,166],['Huelva',1567.2,15.9,869,495,61,164],['Huesca',1492.9,15.2,1989,315,56,136],['Jaén',912.7,8.6,1242,752,28,122],['La Rioja',1476.8,12.1,2080,138,38,181],['Las Palmas (Gran Canaria)',2263.0,13.1,106,141,84,71],['León',1086.7,13.3,2500,93,36,112],['Lleida',1276.5,6.8,2092,278,104,234],['Lugo',1173.4,9.2,1774,63,13,94],['Madrid',4089.6,12.6,1727,498,158,126],['Málaga',3083.5,13.8,989,494,105,178],['Melilla',2164.5,8.6,382,518,123,43],['Murcia',1350.1,13.9,966,627,137,252],['Navarre',1936.4,8.5,1774,214,70,158],['Ourense',1070.3,5.6,1950,139,36,115],['Palencia',1127.6,14.0,2355,136,20,86],['Pontevedra',1825.8,12.7,1377,101,36,77],['Salamanca',1503.5,13.6,1872,260,40,108],['Santa Cruz de Tenerife',2296.6,15.2,null,null,88,103],['Segovia',1530.1,18.1,2194,224,14,156],['Seville',1889.8,12.9,824,776,129,141],['Soria',1192.6,16.1,2334,121,20,164],['Tarragona',1817.9,13.0,1193,537,144,288],['Teruel',1052.3,14.2,2246,167,8,122],['Toledo',1261.3,17.3,1494,638,52,201],['Valencia',1980.1,17.6,1193,521,132,255],['Valladolid',1658.4,15.6,2047,230,33,135],['Zamora',1005.7,14.0,2092,200,13,129],['Zaragoza',1944.3,14.4,1614,392,126,146]];
 ESP=ESP.map(function(q){ return [q[0],q[1],q[2],q[3],q[4],q[5]===undefined?0:q[5]+(q[6]||0)]; });
+// Spain check: what official sources say about a US estate plan there. Read 21 December 2026.
+var SPD=[['will','US will'],['trust','US living trust'],['poa','US power of attorney'],['health','US healthcare directive']];
+var SPF=[['kids','I have children'],['home','I would own property in Spain'],['half','I would live there more than half the year'],['big','More than €50,000 of my money or property would be outside Spain']];
+$('spdocs').innerHTML=SPD.map(function(w){return chip('sp_',w);}).join(''); $('spfacts').innerHTML=SPF.map(function(w){return chip('sp_',w);}).join('');
+var SPSRC={eu:['EU Succession Regulation, arts. 21, 22, 27, 36','https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0650'],
+  wills:['Hague wills convention: Spain is a party','https://www.hcch.net/en/instruments/conventions/status-table/?cid=40'],
+  trusts:['Hague trusts convention: Spain is not listed','https://www.hcch.net/en/instruments/conventions/status-table/?cid=59'],
+  cc:['Spanish Civil Code, arts. 256, 808, 834','https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763'],
+  health:['Law 41/2002, art. 11','https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188'],
+  notary:['US Embassy in Spain: notary services and apostilles','https://es.usembassy.gov/services/notarials/'],
+  isd:['Spain’s inheritance and gift tax law, arts. 6 and 7','https://www.boe.es/buscar/act.php?id=BOE-A-1987-28141'],
+  irs:['IRS list of estate and gift tax treaties','https://www.irs.gov/businesses/small-businesses-self-employed/estate-gift-tax-treaties-international'],
+  res:['Spanish Tax Agency: who is resident','https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c02-irpf-cuestiones-generales/sujecion-irpf-aspectos-personales/residencia-habitual-territorio-espanol.html'],
+  m720:['Spanish Tax Agency: Form 720 limit','https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-720-decla_____sobre-bienes-derechos-extranjero_/preguntas-frecuentes/forma-calcular-limite-que-obliga-declarar.html'],
+  medicare:['Medicare: travel outside the US','https://www.medicare.gov/coverage/travel-outside-the-u.s.']};
+function spainCheck(t){   // t: the ticked keys; returns [status, title, text, sources]
+  var r=[];
+  if(t.will) r.push(['Add to it','Your will','A properly signed US will can be valid in form in Spain. But if you live in Spain when you die, Spanish law decides who inherits unless your will expressly chooses the law of your nationality. Add that choice. Expect to need an apostille and a sworn translation.',['wills','eu','notary']]);
+  else r.push(['Do first','No will ticked','Without a choice of law in a will, the law of the country where you usually live governs your estate. In Spain that means Spanish rules.',['eu']]);
+  if(t.kids) r.push(['Important','Your children','Under Spanish rules in most regions, two thirds of an estate is reserved for children and their descendants, and a surviving spouse gets the use of one third. Some regions, such as Catalonia and the Balearics, have their own rules. A choice of your US state’s law in your will is how you ask for your own rules instead.',['cc','eu']]);
+  if(t.trust) r.push(['Get advice','Your living trust','Spain has not joined the international convention that recognises trusts, so it may not treat your trust the way your US state does. Ask a Spanish adviser before you move, and before putting Spanish property in it.',['trusts']]);
+  if(t.poa) r.push(['Make a local one','Power of attorney','For Spanish banks, property and offices, sign a Spanish power of attorney before a Spanish notary. Ask for the clause that keeps it working if you lose capacity. A US one would need an apostille from the issuing state and most likely a sworn translation.',['cc','notary']]);
+  if(t.health) r.push(['Make a local one','Healthcare wishes','Spain has its own advance directive (instrucciones previas). It must be in writing, and each region sets how to register it. Do one in your region after you arrive, and carry your US one too.',['health']]);
+  if(t.home) r.push(['Plan for it','Property in Spain','Spanish property can be taxed when it passes on, even to heirs who live abroad, and heirs will need Spanish paperwork. Consider a short Spanish will that covers only your Spanish assets, written so it does not cancel your US will.',['isd','eu']]);
+  r.push(['Plan for it','Inheritance tax','Heirs who live in Spain pay Spanish inheritance tax on what they receive from anywhere. The US and Spain have no estate or gift tax treaty. Allowances differ a lot by region.',['isd','irs']]);
+  if(t.half) r.push(['After you arrive','Tax residence','More than 183 days in a calendar year makes you Spanish tax resident, and so can having your main economic interests there.',['res']]);
+  if(t.big) r.push(['After you arrive','Reporting what you own','Spanish residents report foreign accounts, investments and property on Form 720 when any one of those three groups is over €50,000.',['m720']]);
+  r.push(['Before you go','Health cover','Medicare usually does not pay for care outside the US. Arrange other cover.',['medicare']]);
+  return r;
+}
+$('spgo').onclick=function(){
+  var t={}; SPD.concat(SPF).forEach(function(w){ t[w[0]]=$('sp_'+w[0]).checked; });
+  $('spout').innerHTML=spainCheck(t).map(function(q){ return '<div class="r"><b>'+q[1]+'</b> <span class="tag">'+q[0]+'</span><p style="margin:4px 0">'+q[2]+'</p><div class="muted">'+q[3].map(function(k){ return '<a href="'+SPSRC[k][1]+'" target="_blank" rel="noopener">'+SPSRC[k][0]+'</a>'; }).join(' · ')+'</div></div>'; }).join('')+
+    '<p style="margin:10px 0"><button class="go" id="spwill">Add the choice-of-law clause to my will</button></p><p class="muted">General information read from the sources shown on 21 December 2026, not legal or tax advice. No Spanish lawyer has reviewed this page. Have one check your plan before you rely on it.</p>';
+  $('spwill').onclick=function(){ $('wl_doc').value='will'; $('wl_doc').dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('.wflag[value="eu"]').checked=true; $('wcard').scrollIntoView(); };
+};
 var EW=[['price','Cheaper homes'],['winter','Mild winters'],['summer','Cooler summers'],['crime','Fewer robberies and burglaries']];
 $('ewts').innerHTML=EW.map(function(w){return chip('e_',w);}).join('');
 function rankSpain(){
@@ -443,6 +485,7 @@ function build(w){
   add('Digital accounts and files',['My executor may access, manage, copy, close and distribute my online accounts, digital assets and electronic communications, to the fullest extent the law permits.']);
   if(w.pet) add('My pets',['I give any pets I own at my death to '+w.pet+'.'+(w.petsum?' I also give '+w.pet+' $'+w.petsum.toLocaleString('en-US')+', if '+w.pet+' accepts the pets, and ask that it be used for their care.':'')]);
   if(w.omit.length) add('People I am leaving out',['I intentionally make no gift in this will to '+list(w.omit)+'. This is not an oversight.']);
+  if(w.flags.eu) add('Choice of law for Europe',['I am a citizen of the United States. Under Article 22 of Regulation (EU) No 650/2012, I choose the law of my nationality to govern my succession as a whole.','The United States has more than one legal system. I am most closely connected with '+st+', and I intend its law to apply.']);
   add('General',['If any part of this will is not valid, the rest still applies. The law of '+st+' governs this will. Headings are for convenience only. I have made no contract not to change or revoke this will.']);
   return S;
 }
@@ -490,6 +533,7 @@ function warnings(w){
   if(w.flags.needs) see.push('An outright gift can end someone’s government benefits. Ask about a special needs trust.');
   if(w.flags.biz) see.push('A business needs a succession plan that a simple will does not give.');
   if(w.flags.abroad) see.push('Other countries may apply their own inheritance rules, including shares reserved for family. Get advice where the property is or where you will live.');
+  if(w.flags.eu) see.push('The European choice-of-law clause only works for a citizen choosing their own country’s law, and no lawyer has reviewed this wording. Have a lawyer in the country where you will live check it.');
   if(w.flags.fight) see.push('If a challenge is likely, a lawyer-supervised signing is much harder to attack.');
   a.push('Retirement accounts, life insurance, payable-on-death accounts and jointly owned property usually pass outside your will or trust. Check the beneficiary names on each one.');
   return (see.length?'<div class="card warn"><b>Have a lawyer review this draft before you sign it:</b><ul>'+see.map(function(x){return '<li>'+H(x)+'</li>';}).join('')+'</ul></div>':'')+
