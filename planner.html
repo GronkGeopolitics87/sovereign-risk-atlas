@@ -15,6 +15,7 @@ summary.card{cursor:pointer;font-size:17px;font-weight:600}
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;background:#f3f5f8;padding:8px 0;margin:0 0 6px}.tabs button{flex:1 1 140px;font-size:16px;font-weight:600;padding:12px 8px;border-radius:10px}.tabs button.on{background:#14202e;color:#fff;border-color:#14202e}
 @media(max-width:560px){.tabs{flex-wrap:nowrap}.tabs button{flex:1 1 0;font-size:13px;line-height:1.25;padding:8px 2px}}
 .card{scroll-margin-top:72px}details.card>summary{cursor:pointer;font-size:17px;font-weight:600}details.card[open]>summary{margin-bottom:10px}#move>summary.card{margin-bottom:14px}#about details{border-top:1px solid #e3e8ee;padding:9px 0}#about summary{cursor:pointer;color:#14202e;font-weight:600;font-size:15px}#about p{margin:8px 0 0;font-size:14px;line-height:1.55}
+.row{border:1px solid #e3e8ee;border-radius:10px;padding:10px 12px;margin-top:8px}.row button{margin-top:8px}table.mix{border-collapse:collapse;width:100%;font-size:14px}table.mix td{padding:3px 0;border-bottom:1px solid #eef1f4}table.mix td+td{text-align:right;white-space:nowrap;padding-left:12px}
 .step{margin-top:18px;border-top:1px solid #e3e8ee;padding-top:12px}.step h3{font-size:16px;margin:0 0 10px}
 .wtab th,.wtab td{white-space:normal;border:1px solid #999;vertical-align:top}#wdraft{font-family:Georgia,"Times New Roman",serif;border:1px solid #c5cfda;padding:18px;background:#fff;overflow-wrap:break-word}#wdraft h3{text-align:center;text-transform:uppercase}.wsig{margin:28px 0 0;overflow-wrap:anywhere}
 #printwill{display:none}@media print{body.pw>*{display:none!important}body.pw>#printwill{display:block!important;font:12pt Georgia,"Times New Roman",serif;color:#000}
@@ -104,6 +105,13 @@ body.pw{background:#fff}#printwill table{font:inherit;width:100%}#printwill .wpa
 <p class="muted" style="margin:8px 0 0">See an estate planning lawyer if you have a blended family, a dependant with special needs, a business, property in more than one state or country, or an estate large enough to be taxed. A plan to move abroad is another reason: a US will or trust may not work the same way there.</p></details>
 </section>
 <section id="tab_money" hidden>
+<div class="card" id="hcard"><h2>What you have and what comes in (optional)</h2>
+<p class="muted" style="margin:0 0 6px">List it account by account and the totals fill in the calculation below. Nothing is sent anywhere. Never type account numbers or passwords.</p>
+<h3>Savings and investments</h3><div id="hrows"></div><p style="margin:10px 0 0"><button type="button" id="hadd">+ Add an investment</button></p>
+<p class="muted" style="margin:6px 0 0">Use today’s value from your latest statement; this page does not look up prices. Leave out the home you live in.</p>
+<h3>Income</h3><div id="irows"></div><p style="margin:10px 0 0"><button type="button" id="iadd">+ Add income</button></p>
+<p class="muted" style="margin:6px 0 0">Leave out dividends and interest from the investments above: the calculation already draws on them. Job pay is counted only until you retire.</p>
+<div id="hsum" aria-live="polite"></div><input type="hidden" id="hold"><input type="hidden" id="incm"></div>
 <div class="card" id="mcard"><h2>Your retirement money (in today's US dollars)</h2><div class="g">
 <label>Your age<input id="age" type="number" min="18" max="100"></label><label>Age you want to retire<input id="ret" type="number" min="18" max="100" value="65"></label>
 <label>Savings and investments now<input id="sav" type="number" min="0" step="1000"></label><label>Added to savings each year until you retire<input id="add" type="number" min="0" step="1000" value="0"></label>
@@ -741,6 +749,64 @@ $('wdoc').onclick=function(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
 };
 })();
+// What you have and what comes in: rows the person types, kept as text in two hidden fields so that Save and load carry them.
+var FIRMS=['Vanguard','Charles Schwab','Fidelity','Bank or credit union','Employer plan'];
+var LISTS={
+  hold:{box:'hrows',add:'hadd',cols:[['firm','Where it is kept','firm'],['acct','Type of account',['401(k) or 403(b)','Traditional IRA','Roth IRA','Regular brokerage','Bank account','Other']],
+    ['kind','What it is',['Index fund','Other fund or ETF','Individual company stock','Bonds','Cash or CDs','Annuity','Other']],['name','Fund or company name'],['val','Value today, $','money']]},
+  incm:{box:'irows',add:'iadd',cols:[['kind','Kind of income',['Social Security','Pension','Job pay','Annuity','Rental','Other']],['name','From whom (optional)'],['val','Amount per month, $','money']]}
+};
+var ROWS={hold:[],incm:[]}, FILLED={};
+function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function amount(r){ var n=+r.val; return n>0&&isFinite(n)?n:0; }
+function total(list){ return list.reduce(function(t,r){return t+amount(r);},0); }
+function drawRows(k){
+  var L=LISTS[k];
+  $(L.box).innerHTML=ROWS[k].map(function(r,i){
+    return '<div class="row"><div class="g">'+L.cols.map(function(c){
+      var at=' data-i="'+i+'" data-k="'+c[0]+'"', field;
+      if(Array.isArray(c[2])) field='<select'+at+'>'+c[2].map(function(o){return '<option'+(r[c[0]]===o?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>';
+      else field='<input'+at+(c[2]==='money'?' type="number" min="0" step="100"':c[2]==='firm'?' list="firms" autocomplete="off"':' autocomplete="off"')+' value="'+esc(r[c[0]])+'">';
+      return '<label>'+c[1]+field+'</label>';
+    }).join('')+'</div><button type="button" data-del="'+i+'">Remove</button></div>';
+  }).join('')+(k==='hold'?'<datalist id="firms">'+FIRMS.map(function(f){return '<option value="'+f+'">';}).join('')+'</datalist>':'');
+}
+// totals by one column, largest first
+function mix(key,title,sum){
+  var t={}; ROWS.hold.forEach(function(r){ if(amount(r)){ var n=(r[key]||'').trim()||'Not said'; t[n]=(t[n]||0)+amount(r); } });
+  return '<h3>'+title+'</h3><table class="mix">'+Object.keys(t).sort(function(a,b){return t[b]-t[a];}).map(function(n){return '<tr><td>'+esc(n)+'</td><td>'+usd(t[n])+' · '+Math.round(t[n]/sum*100)+'%</td></tr>';}).join('')+'</table>';
+}
+function sumUp(){
+  var sum=total(ROWS.hold), pay=total(ROWS.incm.filter(function(r){return r.kind==='Job pay';}))*12, later=total(ROWS.incm)*12-pay, h='';
+  if(sum) h+='<p><b>You listed '+usd(sum)+' in savings and investments.</b></p>'+mix('kind','By what it is',sum)+mix('firm','By where it is kept',sum)+mix('acct','By type of account',sum);
+  if(pay||later) h+='<p><b>Income:</b> '+(pay?usd(pay)+' a year from work now; ':'')+usd(later)+' a year that continues in retirement.</p>';
+  $('hsum').innerHTML=h;
+}
+// an edit to a list replaces the matching total in the calculation
+function fill(k){
+  var id=k==='hold'?'sav':'inc';
+  var list=k==='hold'?ROWS.hold:ROWS.incm.filter(function(r){return r.kind!=='Job pay';}), v=total(list)*(k==='hold'?1:12);
+  if(v){ $(id).value=String(Math.round(v)); FILLED[id]=true; } else if(FILLED[id]){ $(id).value=k==='hold'?'':'0'; FILLED[id]=false; }
+}
+function changed(k){ $(k).value=ROWS[k].length?JSON.stringify(ROWS[k]):''; fill(k); sumUp(); $('mout').innerHTML=''; }
+function readRows(){
+  ['hold','incm'].forEach(function(k){
+    var l; try{ l=JSON.parse($(k).value); }catch(x){ l=[]; }
+    ROWS[k]=Array.isArray(l)?l.filter(function(r){return r&&typeof r==='object';}):[];
+    FILLED[k==='hold'?'sav':'inc']=total(ROWS[k])>0; drawRows(k);
+  });
+  sumUp();
+}
+['hold','incm'].forEach(function(k){
+  var L=LISTS[k];
+  $(L.add).onclick=function(){
+    var r={}; L.cols.forEach(function(c){ r[c[0]]=Array.isArray(c[2])?c[2][0]:''; });
+    ROWS[k].push(r); drawRows(k); changed(k);
+  };
+  var edit=function(e){ var i=e.target.getAttribute('data-i'); if(i==null||!ROWS[k][i]) return; ROWS[k][i][e.target.getAttribute('data-k')]=e.target.value; changed(k); };
+  $(L.box).addEventListener('input',edit); $(L.box).addEventListener('change',edit);
+  $(L.box).addEventListener('click',function(e){ var i=e.target.getAttribute('data-del'); if(i==null) return; ROWS[k].splice(+i,1); drawRows(k); changed(k); });
+});
 // Save and load: every field on the page, kept in a file the person holds. Nothing is uploaded or stored in the browser.
 var KIND='estate-retirement-planner';
 function fields(){ return [].filter.call(document.querySelectorAll('input[id],select[id],textarea[id]'),function(e){ return e.id!=='kfile'&&e.id!=='sum'; }); }
@@ -753,6 +819,7 @@ function restore(text){
   var d; try{ d=JSON.parse(text); }catch(x){ d=null; }
   if(!d||d.kind!==KIND||d.version!==1||!d.fields||!Array.isArray(d.flags)) return 'That is not a file saved by this planner. Nothing was changed.';
   var skipped=0;
+  $('hold').value=''; $('incm').value='';      // a file with no lists must not keep the ones on screen
   fields().forEach(function(e){
     if(!Object.prototype.hasOwnProperty.call(d.fields,e.id)) return;
     var v=d.fields[e.id], box=e.type==='checkbox';
@@ -763,6 +830,7 @@ function restore(text){
   [].forEach.call(document.querySelectorAll('.wflag'),function(c){ c.checked=d.flags.indexOf(c.value)>=0; });
   // results on screen belong to the old answers
   ['mout','out','sout','eout','spout'].forEach(function(i){ $(i).innerHTML=''; }); ['err','serr','eerr','merr','werr'].forEach(function(i){ $(i).textContent=''; });
+  readRows();
   LAST=null; TOPSTATES=null; $('wres').hidden=true; $('wl_doc').dispatchEvent(new Event('change'));
   return skipped?'Loaded, but '+skipped+' answer'+(skipped>1?'s':'')+' could not be used. Check your entries.':'Loaded. Press the buttons again to see your results.';
 }
