@@ -3892,6 +3892,13 @@ function rankList(list,label){
   list.forEach(function(p){ var n=S.by[p[0]].n, thin=isThin(n)?' <span class="warn" lang="en" title="Scored on '+n+' of '+COMPS.length+' indicators">'+n+'/'+COMPS.length+'</span>':''; h+='<div class="rk" onclick="showPanel(\''+p[0]+'\')"><span class="nm">'+esc(nm(p[0]))+thin+'</span><span class="br" style="width:'+Math.round(p[1]*1.2)+'px"></span><span>'+nf(p[1],0)+'</span></div>'; });
   return h;
 }
+// the short version of the record below, shown first
+function proofHTML(){
+  var pct=function(q){ return (100*q[0]/q[1]).toFixed(1)+'%'; };
+  return '<div class="proof" lang="en" dir="ltr" style="border:1px solid #dbe1e8;border-radius:8px;padding:10px 12px;margin:8px 0"><b>Tested against real defaults: '+DR.auc.toFixed(2)+'</b> <span class="muted">(0.5 is a coin flip, 1 is perfect)</span>'+
+    '<div>A new default followed within two years for '+pct(DR.fifths[4])+' of the most vulnerable fifth and '+pct(DR.fifths[0])+' of the least. Most high scorers did not default.</div>'+
+    '<div><a href="#" onclick="var e=document.getElementById(\'backtest\'); e.open=true; e.scrollIntoView(); return false">Full record</a> · <a href="methodology.html#score" target="_blank" rel="noopener">How the score is built</a></div></div>';
+}
 // the record against real sovereign defaults, from defaults_record.json (made by defaults_test.py)
 function drHTML(){
   var pct=function(q){ return 100*q[0]/q[1]; }, mx=Math.max.apply(0,DR.fifths.map(pct)), top=0, seen=DR.onsets.length;
@@ -3976,10 +3983,11 @@ function homeHTML(){
   var S=scoresFor(YI), top=S.list.slice(0,15), bot=S.list.slice(-15).reverse();
   var h='<h3>'+esc(T('Country-Risk Scorecard'))+'</h3><p class="muted">'+esc(TF('{n} countries scored in {y}. Move the weights on the left and watch the map and ranking change; click a country for its breakdown.',{n:S.N,y:YRS[YI]}))+'</p>';
   if(S.N<40) h+='<p class="warn">'+esc(T('Few countries pass the minimum-indicators rule with these weights. Raise some weights above zero or lower the minimum.'))+'</p>';
+  h+=proofHTML();
   h+=changeHTML();
   h+='<h4>'+esc(T('Most and least vulnerable'))+'</h4><div class="muted" lang="en" dir="ltr">A tag such as 9/14 means the score rests on only 9 of the 14 indicators.</div>'+rankList(top,T('Most vulnerable (score)'))+rankList(bot,T('Least vulnerable (score)'));
   if(hasAlz()) h+='<details open><summary>'+esc(T('Comparison with Allianz Trade country risk ratings'))+'</summary>'+alzHTML()+'<p class="warn">'+esc(T('Allianz Trade ratings are for personal use only: remove them (INCLUDE_ALLIANZ = False) before sharing this page.'))+'</p></details>';
-  h+='<details open><summary>'+esc(T('Back-test: does the score predict trouble?'))+'</summary>'+drHTML()+'<p style="margin-top:14px"><b lang="en">An older test on banking crises, using three indicators</b></p>'+btHTML()+'</details>';
+  h+='<details open id="backtest"><summary>'+esc(T('Back-test: does the score predict trouble?'))+'</summary>'+drHTML()+'<p style="margin-top:14px"><b lang="en">An older test on banking crises, using three indicators</b></p>'+btHTML()+'</details>';
   h+='<details><summary>'+esc(T('Method'))+'</summary><p>'+esc(T('1. 14 indicators in four groups (fiscal, external, prices and credit, institutions and history), each oriented so that higher means more vulnerable. 2. Each year, every country is ranked on each indicator against all others with data; the rank becomes a 0-100 percentile (ties share a rank). 3. The score is the weighted mean of the percentiles available for that country; a country needs a minimum number of fiscal, external and price indicators. 4. Percentiles make the score robust to outliers (a few countries with inflation above 100% do not flatten everyone else) but also mean that it is relative: in a year when every country is fragile the top still scores 100.'))+'</p></details>';
   return h;
 }

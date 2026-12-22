@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How the Sovereign Risk Atlas works: scores, estimates and their limits</title><meta name="description" content="How the country risk score, debt stress test and other indexes are worked out, how the score did against real defaults, and what is not covered."><link rel="canonical" href="https://gronkgeopolitics87.github.io/sovereign-risk-atlas/methodology.html"><meta property="og:title" content="How the Sovereign Risk Atlas works: scores, estimates and their limits"><meta property="og:description" content="How the country risk score, debt stress test and other indexes are worked out, how the score did against real defaults, and what is not covered."><meta property="og:url" content="https://gronkgeopolitics87.github.io/sovereign-risk-atlas/methodology.html"><meta property="og:type" content="website"><style>body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14202e;background:#f3f5f8}main{max-width:760px;margin:0 auto;padding:26px 20px 50px}h1{font-size:34px;line-height:1.1;margin:8px 0}h2{font-size:20px;margin:26px 0 6px}a{color:#1a5fb4}.go{display:inline-block;background:#14202e;color:#fff;border-radius:8px;padding:11px 18px;text-decoration:none;font-weight:600;margin:10px 0}.c{columns:3 180px}.c a{display:block;padding:3px 0}small,.m{color:#5d6875;font-size:14px}table{border-collapse:collapse}td,th{padding:4px 18px 4px 0;border-bottom:1px solid #dfe4ea;text-align:start;vertical-align:top}th{font-size:14px}</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-1PHGRN6TH4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});gtag("js",new Date());gtag("config","G-1PHGRN6TH4");</script></head><body><main><p><a href="./">Sovereign Risk Atlas</a></p><h1>How the atlas works out its scores and estimates</h1>
+<p>Most figures in the atlas are published by others and shown as they are. This page covers the ones the atlas works out itself.
+They are background for research, not ratings, forecasts or investment advice.</p>
+<ul><li><a href="#score">Country risk score</a></li><li><a href="#test">Test against real defaults</a></li><li><a href="#stress">Debt stress test</a></li>
+<li><a href="#balance">Balance that holds debt flat</a></li><li><a href="#index">Other indexes</a></li><li><a href="#limits">What is not covered</a></li></ul>
+
+<h2 id="score">Country risk score</h2>
+<p>For each year, every country is ranked on each of 14 indicators against all countries with data, from 0 to 100, where 100 is the most vulnerable.
+The score is the average of the ranks a country has, with equal weights unless you change them. It needs at least 5 fiscal, external or price indicators:
+income, stability and default history cannot score a country alone. Low reserves are not counted against the US, UK, Japan and Switzerland.</p>
+<h3>Fiscal</h3><ul><li>Government gross debt / GDP: higher counts as more vulnerable</li><li>Net interest / government revenue: higher counts as more vulnerable</li><li>Primary balance / GDP (negative = deficit): lower counts as more vulnerable</li></ul><h3>External</h3><ul><li>Current account / GDP (negative = deficit): lower counts as more vulnerable</li><li>Reserves / GDP: lower counts as more vulnerable</li><li>Reserves / total external debt: lower counts as more vulnerable</li><li>External debt / GNI: higher counts as more vulnerable</li><li>Short-term share of external debt: higher counts as more vulnerable</li></ul><h3>Prices and credit</h3><ul><li>Inflation (average CPI): higher counts as more vulnerable</li><li>Credit gap: private debt vs its own 10-year average: higher counts as more vulnerable</li><li>House prices: 5-year growth, real: higher counts as more vulnerable</li></ul><h3>Institutions and history</h3><ul><li>GDP per person: lower counts as more vulnerable</li><li>Political stability (World Bank): lower counts as more vulnerable</li><li>Years in default, last 15: higher counts as more vulnerable</li></ul>
+<p>A score is relative. It says where a country stands among others that year, not how likely it is to default. Scores built on less data are tagged, and are less comparable.</p>
+<p><a href="country-risk-scorecard.html">See the ranking</a> · <a href="./#score">Open the scorecard</a></p>
+
+<h2 id="test">Test against real defaults</h2>
+<p>Did a high score come before a government stopped paying its market debt? Defaults are taken from the BoC-BoE Sovereign Default Database 2026, Bank of Canada and Bank of England.
+A default starts when debt in default reaches 1% of GDP after three years below that. The score in one year is compared with defaults starting in the next two.</p>
+<table><tr><td>Result (0.5 is a coin flip, 1 is perfect)</td><td><b>0.78</b>, 95% interval 0.71 to 0.83</td></tr>
+<tr><td>Default starts tested</td><td>104 in 46 countries</td></tr>
+<tr><td>Followed by a default, most vulnerable fifth</td><td>8.1%</td></tr>
+<tr><td>Followed by a default, least vulnerable fifth</td><td>0.5%</td></tr></table>
+<p>Read it with care. Most countries with high scores did not default. The test uses today's revised figures, not what was known at the time.
+Income, political stability and past defaults were added after trying them against this same record, so the result is probably optimistic.</p>
+<p>An older test on banking crises since 1870 (18 rich countries, using the credit gap, house prices and the current account) is shown on the scorecard itself.</p>
+
+<h2 id="stress">Debt stress test</h2>
+<p>Each year: debt = last year's debt × (1 + interest rate) ÷ (1 + nominal growth) − primary balance.
+The interest rate is net interest paid divided by debt. Nominal growth is real growth plus consumer inflation.</p>
+<p>The baseline is the IMF's World Economic Outlook forecast. Where the IMF's debt path differs from the formula, the difference is kept, so that with no shocks the baseline matches the IMF.
+Where there is no forecast, the last five years' median primary balance, growth and inflation are held.</p>
+<p>A currency shock raises government debt owed abroad in foreign currency. Where the currency split is not published, 82% of government external debt is assumed to be in foreign currency
+(none for euro-area members, the US, UK, Japan and Switzerland).</p>
+<p>Countries with debt under 10% of GDP, or an interest rate below 0% or above 15%, are left out because the result would not mean much. Debt maturities, refinancing and sudden loss of market access are not modelled.</p>
+<p><a href="./#stress">Open the stress test</a></p>
+
+<h2 id="balance">Balance that holds debt flat</h2>
+<p>debt × (r − g) ÷ (1 + g), where r is the interest rate and g is nominal growth. If the primary balance is above this, the debt ratio falls; if below, it rises.
+The ranking leaves out countries whose latest debt figure is older than 2023.</p>
+<p><a href="debt-sustainability-by-country.html">See the ranking</a></p>
+
+<h2 id="index">Other indexes</h2>
+<p><b>Industrial capacity, innovation, food, water and import reliance:</b> each part is ranked from 0 to 100 within the year and the index is the plain average.
+A part may be up to 5 years old, and a country needs a minimum number of parts. The parts and equal weights were chosen for this atlas and can be argued with.</p>
+<p><b>Ease of business:</b> the average of ten topic scores from the World Bank's Business Ready 2025.</p>
+<p><b>Political stability</b> is the World Bank's own score, not one made here.</p>
+
+<h2 id="limits">What is not covered</h2>
+<p>The atlas has no market prices (bond spreads or default swaps), no debt repayment schedules and no private knowledge. Data arrive late and are revised. Some countries publish little, and their figures should be treated with more caution.</p>
+<p class="m">Sources and licences: <a href="about.html">About the atlas</a>.</p></main><script data-goatcounter="https://sovereignriskatlas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
