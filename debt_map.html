@@ -256,6 +256,7 @@ function dlCSV(){
   var lines = ['iso3,country,value,unit,year'];
   rows.forEach(function(r){ lines.push([r.iso, '"'+DATA[r.iso].name.replace(/"/g,'""')+'"', r.v, '"'+unit+'"', r.y].join(',')); });
   try{
+    lines.push('"'+"JST figures: \u00d2scar Jord\u00e0, Moritz Schularick, and Alan M. Taylor. 2017. \u201cMacrofinancial History and the New Business Cycle Facts.\u201d NBER Macroeconomics Annual 2016, volume 31, edited by Martin Eichenbaum and Jonathan A. Parker. Chicago: University of Chicago Press. Licence: CC BY-NC-SA 4.0 (non-commercial, share-alike).".replace(/"/g,'""')+'"');
     var blob = new Blob([lines.join('\n')], {type:'text/csv'}), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'debt_map_'+String(lab).replace(/\W+/g,'_')+'_'+(YEAR===null?'latest':YEAR)+'.csv';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -382,4 +383,4 @@ window.onLang = function(){
 };
 function boot(){ var c0 = readState(); initLang(); if(YEAR!==null){ setYear(YEAR); } if(c0 && DATA[c0]){ showPanel(c0); } }
 if(document.readyState==='complete'){ boot(); } else { window.addEventListener('load', boot); }
-</script><script>if(window.parent===window){var a=document.createElement('a');a.href='./#debt';a.textContent='← Sovereign Risk Atlas';a.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99;background:#14202e;color:#fff;padding:9px 14px;border-radius:8px;font:600 14px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);}</script></body></html>
+</script><script>if(window.parent===window){var a=document.createElement('a');a.href='./#debt';a.textContent='← Sovereign Risk Atlas';a.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99;background:#14202e;color:#fff;padding:9px 14px;border-radius:8px;font:600 14px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);}</script><p lang="en" dir="ltr" style="margin:0;padding:8px 14px;font:12.5px/1.5 system-ui,sans-serif;color:#5b6b7d">Some figures here come from the Jordà-Schularick-Taylor Macrohistory Database, shared under <a style="color:#1a5fb4" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC BY-NC-SA 4.0 (non-commercial, share-alike)</a>. <a style="color:#1a5fb4" href="about.html#jst">Full citation</a></p></body></html>
