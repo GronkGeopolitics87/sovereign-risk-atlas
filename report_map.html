@@ -28,8 +28,8 @@ details summary{cursor:pointer;font-weight:600;margin:6px 0}
 <h1>Report Builder</h1>
 <p>Ask for a country and an indicator. You get a written summary, a chart and the numbers, with sources, to download.</p>
 <div class="box">
-<div class="row"><input type="text" id="ask" placeholder="e.g. GDP of Venezuela from 1970 to today" aria-label="Ask for a report"><button class="go" id="askgo">Build report</button></div>
-<div class="row"><label>Country <select id="country"></select></label><label>From <input type="number" id="from" min="1960" max="2035" value="1970" style="width:80px"></label><label>To <input type="number" id="to" min="1960" max="2035" style="width:80px"></label></div>
+<div class="row"><input type="text" id="ask" placeholder="e.g. GDP of Venezuela from 1990 to today" aria-label="Ask for a report"><button class="go" id="askgo">Build report</button></div>
+<div class="row"><label>Country <select id="country"></select></label><label>From <input type="number" id="from" min="1960" max="2035" value="1980" style="width:80px"></label><label>To <input type="number" id="to" min="1960" max="2035" style="width:80px"></label></div>
 <div id="inds"></div>
 <div class="row"><button class="go" id="build">Build report</button><span id="status" class="m" role="status"></span></div>
 </div>
@@ -77,26 +77,41 @@ function parseAsk(q){var s=' '+plain(q)+' ',iso=null,len=0;
  return {iso:iso,from:y.length?Math.min.apply(null,y):null,to:y.length>1?Math.max.apply(null,y):(y.length&&/until|up to|before/.test(s)?y[0]:null),keys:keys}}
 function ask(){var p=parseAsk($('ask').value);
  if(!p.iso){$('status').textContent='I could not find a country name in that. Pick one below.';return}
- $('country').value=p.iso; $('from').value=p.from&&p.from!==p.to?p.from:1970; $('to').value=p.to||NOW;
+ $('country').value=p.iso; $('from').value=p.from&&p.from!==p.to?p.from:1980; $('to').value=p.to||NOW;
  if(p.keys.length)[].forEach.call(document.querySelectorAll('#inds input'),function(e){e.checked=p.keys.indexOf(e.value)>=0});
  build()}
 $('askgo').onclick=ask; $('ask').onkeydown=function(e){if(e.key==='Enter')ask()}; $('build').onclick=function(){build()};
 
-/* ---- data */
+/* ---- data: the atlas's own yearly series first (instant), the World Bank only for what it lacks */
+var IMF='IMF World Economic Outlook', IDS='World Bank International Debt Statistics (CC BY 4.0)';
+var OWN={gdp:['gdp_usd','Sovereign Risk Atlas, calculated from IMF data'],g:['gdp_real_growth_pct',IMF],pc:['gdp_per_capita_usd',IMF],pi:['inflation_cpi_avg_pct',IMF],
+ ext:['external_debt_stock_usd',IDS],res:['reserves_total_usd',IDS],ca:['current_account_pct_gdp',IMF],fx:['lcu_per_usd','IMF exchange rate statistics'],un:['unemployment_rate_pct',IMF],pop:['population_mn',IMF,1e6]};
+window.CDATA=window.CDATA||{}; var LOADING={};
+function load(iso){return LOADING[iso]||(LOADING[iso]=new Promise(function(ok){var s=document.createElement('script');s.src='data/'+iso+'.js';s.onload=ok;s.onerror=function(){delete LOADING[iso];ok()};document.head.appendChild(s)}))}
+/* actual years only (no projections); null when the atlas series is missing, too old, or starts after an early first year */
+function own(iso,d,a,b){var m=OWN[d.k],t=m&&CDATA[iso]&&CDATA[iso].ts&&CDATA[iso].ts[m[0]];if(!t)return null;
+ var all=[];for(var i=2;i<t.length;i++){var y=t[0]+i-2;if(t[i]!==null&&!(t[1]&&y>=t[1]))all.push([y,t[i]*(m[2]||1)])}
+ var pts=all.filter(function(p){return p[0]>=a&&p[0]<=b});
+ if(!pts.length||(a<1980&&all[0][0]>a)||pts[pts.length-1][0]<Math.min(b,NOW-3))return null;
+ return {pts:pts,src:m[1]+', as compiled in the Sovereign Risk Atlas',url:new URL('./#country@'+iso,location.href).href}}
 function series(iso,d,a,b){
+ if(!d.atlas)return load(iso).then(function(){return own(iso,d,a,b)||bank(iso,d,a,b)});
  if(d.atlas){var cut=function(s){return Object.keys(s||{}).map(function(y){return [+y,s[y]]}).filter(function(p){return p[0]>=a&&p[0]<=b}).sort(function(p,q){return p[0]-q[0]})};
   var opts=[[cut(ATLAS[iso][d.atlas]),'IMF World Economic Outlook']];
   if(d.k==='debt'){opts.push([cut(ATLAS[iso].gg),'IMF Global Debt Database, general government']);opts.push([cut(ATLAS[iso].cg),'IMF Global Debt Database, central government only'])}
   /* one series only: the one with the most years in the range, the earlier in the list on near ties */
   var best=opts.reduce(function(m,o){return o[0].length>m[0].length+2?o:m});
   return Promise.resolve({pts:best[0],src:best[1]+', as compiled in the Sovereign Risk Atlas',url:'./#debt',note:best[1]})}
+}
+function bank(iso,d,a,b){
  return fetch('https://api.worldbank.org/v2/country/'+iso+'/indicator/'+d.c+'?format=json&per_page=200&date='+a+':'+b).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   var rows=(j[1]||[]).filter(function(x){return x.value!==null}), i2=rows.length?rows[0].country.id:'';
   return {pts:rows.map(function(x){return [+x.date,x.value]}).sort(function(p,q){return p[0]-q[0]}),src:'World Bank, indicator '+d.c+' (CC BY 4.0)',url:'https://data.worldbank.org/indicator/'+d.c+(i2?'?locations='+i2:'')}})}
 function background(name){
  var get=function(t){return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t.replace(/ /g,'_'))).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.type==='standard'&&j.extract?j:null}).catch(function(){return null})};
  var the=/^(United|Netherlands|Philippines|Bahamas|Gambia|Dominican|Central African|Czech|Maldives|Marshall|Solomon|Comoros|Seychelles)/.test(name)?'the ':'';
- return get('Economy of '+the+name).then(function(j){return j||get(name)})}
+ var wiki=get('Economy of '+the+name).then(function(j){return j||get(name)});
+ return Promise.race([wiki,new Promise(function(ok){setTimeout(function(){ok(null)},4000)})])}
 
 /* ---- the words: fixed rules over the numbers */
 function facts(d,p){var f=p[0],l=p[p.length-1],hi=p[0],lo=p[0],moves=[],rate=d.t==='pct';
@@ -141,11 +156,12 @@ document.addEventListener('mousemove',function(e){var t=e.target.getAttribute&&e
 
 /* ---- build */
 var RUN=0;
-function build(){var iso=$('country').value,a=+$('from').value||1970,b=+$('to').value||NOW,keys=chosen(),run=++RUN;
+function build(){var iso=$('country').value,a=+$('from').value||1980,b=+$('to').value||NOW,keys=chosen(),run=++RUN;
  if(a>b){var s=a;a=b;b=s}
  if(!keys.length){$('status').textContent='Tick at least one indicator.';return}
  var name=ATLAS[iso].n,ds=IND.filter(function(d){return keys.indexOf(d.k)>=0});
- $('status').textContent='Fetching data from the World Bank. This can take a minute or two when their service is slow…';
+ $('status').textContent='Building the report…';
+ setTimeout(function(){if(run===RUN&&$('status').textContent)$('status').textContent='Waiting for the World Bank. This can take a minute or two when their service is slow…'},3000);
  Promise.all([background(name)].concat(ds.map(function(d){return series(iso,d,a,b).catch(function(){return {err:true,pts:[]}})}))).then(function(all){
   if(run!==RUN)return;
   var last=Math.max.apply(null,[a].concat(all.slice(1).map(function(s){return s.pts.length?s.pts[s.pts.length-1][0]:a})));
