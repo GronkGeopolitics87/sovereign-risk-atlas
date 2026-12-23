@@ -92,16 +92,19 @@ function cpBtn(iso){ return window.parent===window||!/^[A-Z]{3}$/.test(iso)?'':'
 var sel = document.getElementById('mapsel'), fr = document.getElementById('frame');
 var START = [{"key": "debt", "title": "Country Economic Data", "desc": "Debt, reserves, rates and fundamentals for every country, with a year slider, a formula builder and sources for every number."}, {"key": "score", "title": "Country-Risk Scorecard", "desc": "Ten fiscal, external and price/credit indicators ranked across countries each year, with adjustable weights, a year slider and an honest back-test."}, {"key": "stress", "title": "Debt Stress Test", "desc": "How fast each country's public debt would grow under shocks to interest rates, growth, the primary balance, the exchange rate and a one-off bill, with every country compared."}], LEAD = "Interactive maps of government debt, wars, resources, politics, housing, poverty and more. Every number has a source. To begin, the three maps on public debt:", MISSION = "Our mission is to create interactive, easy-to-understand content about economics and historical financial developments.", SHARE = document.getElementById('share'), ST = document.getElementById('start');
 function escH(x){ return String(x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+// each map or country opened is one step for the Back button; quiet = arriving or going back, so no new step
+function addr(h, quiet){ try{ history[quiet || h===(location.hash||'#') ? 'replaceState' : 'pushState'](null,'',h); }catch(e){} }
 function show(k, inner){
-  if(["country", "debt", "res", "pov", "home", "ind", "inno", "biz", "food", "imp", "score", "stress", "report", "retire", "econ"].indexOf(k)<0){ location.href='https://gronkgeopolitics87.github.io/wars-atlas/#'+k+(PENDING?'/'+PENDING:'')+(inner?'@'+inner:''); return; }
+  if(["country", "debt", "res", "pov", "home", "ind", "inno", "biz", "food", "imp", "score", "stress", "report", "retire", "econ"].indexOf(k)<0){ location[arguments[2]?'replace':'assign']('https://gronkgeopolitics87.github.io/wars-atlas/#'+k+(PENDING?'/'+PENDING:'')+(inner?'@'+inner:'')); return; }
+  var quiet = arguments[2];
   CUR = k; ST.style.display = 'none'; fr.style.display = 'block';
-  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ fr.src = MAPS[i].file + '?v=1798028833' + (inner ? '#'+inner : ''); } }
+  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ var u = MAPS[i].file + '?v=1798029821' + (inner ? '#'+inner : ''); try{ fr.contentWindow.location.replace(u); }catch(e){ fr.src = u; } } }
   sel.value = k;
-  try{ history.replaceState(null,'','#'+k+(inner?'@'+inner:'')); }catch(e){}
+  addr('#'+k+(inner ? '@'+inner : (k==='country' && PENDING ? '/'+PENDING : '')), quiet);
 }
-function showStart(){
+function showStart(quiet){
   CUR = null; ST.style.display = 'block'; fr.style.display = 'none'; sel.value = 'start';
-  try{ history.replaceState(null,'','#'); }catch(e){}
+  addr('#', quiet);
 }
 function renderStart(){
   var h = '<div class="sw"><h1>' + escH(T(TITLE)) + '</h1><p class="mission">' + escH(T(MISSION)) + '</p><p class="forwho" style="margin:0 0 10px;font-weight:600;color:#1a5fb4">An analytic tool for economists and people who work in finance.</p><p class="lead">' + escH(LANG==='en' ? "Interactive maps of government debt, resources, politics, housing, poverty and more. Every number has a source. To begin, the three maps on public debt:" : T(LEAD)) + '</p><div class="cards">';
@@ -146,14 +149,20 @@ window.onLang = function(){
 window.addEventListener('message', function(e){
   var d = e.data || {};
   if(d.go){ PENDING = d.iso || null; show(d.go); }
-  else if(d.at){ if(d.at===CUR) try{ history.replaceState(null,'','#'+d.at+(d.sub?'/'+d.sub:'')); }catch(e){} }
+  else if(d.at){ if(d.at===CUR) addr('#'+d.at+(d.sub?'/'+d.sub:'')); }
   else if(d.hello){ tell(); if(PENDING){ try{ fr.contentWindow.postMessage({showIso:PENDING}, '*'); }catch(e){} PENDING = null; } }                                   // a map has loaded: give it the current language
   else if(d.lang){ LANG = d.lang; lsPut(LANG); var s=document.getElementById('langsel'); if(s) s.value=LANG; window.onLang(); }
 });
 initLang();
-var hs = location.hash.slice(1), at = hs.indexOf('@'), inner = at >= 0 ? hs.slice(at+1) : '';
-var start = (at >= 0 ? hs.slice(0, at) : hs).split('/'); if(start[1]) PENDING = start[1]; start = start[0];
-if(MAPS.some(function(m){ return m.key===start; })) show(start, inner); else showStart();
+function fromAddress(){
+  var hs = location.hash.slice(1), at = hs.indexOf('@'), inner = at >= 0 ? hs.slice(at+1) : '';
+  var p = (at >= 0 ? hs.slice(0, at) : hs).split('/'), k = p[0];
+  if(k==='country' && CUR==='country' && ST.style.display==='none'){ fr.contentWindow.postMessage(p[1] ? {showIso:p[1]} : {home:1}, '*'); return; }
+  PENDING = p[1] || null;
+  if(MAPS.some(function(m){ return m.key===k; })) show(k, inner, true); else showStart(true);
+}
+window.addEventListener('popstate', fromAddress);
+fromAddress();
 </script><style>
 #ac-b{position:fixed;inset-inline-end:18px;bottom:18px;z-index:50;border:0;border-radius:24px;background:#b4552f;color:#fff;font:600 15px system-ui,sans-serif;padding:12px 18px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 #ac{position:fixed;inset-inline-end:14px;bottom:14px;z-index:60;width:350px;max-width:calc(100vw - 28px);max-height:calc(100vh - 28px);overflow:auto;box-sizing:border-box;background:#fff;color:#14202e;border-radius:14px;padding:16px;box-shadow:0 8px 40px rgba(0,0,0,.35);font:14px/1.45 system-ui,sans-serif;display:none}
