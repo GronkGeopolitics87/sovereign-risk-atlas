@@ -145,7 +145,7 @@ function build(){var iso=$('country').value,a=+$('from').value||1970,b=+$('to').
  if(a>b){var s=a;a=b;b=s}
  if(!keys.length){$('status').textContent='Tick at least one indicator.';return}
  var name=ATLAS[iso].n,ds=IND.filter(function(d){return keys.indexOf(d.k)>=0});
- $('status').textContent='Fetching data…';
+ $('status').textContent='Fetching data from the World Bank. This can take a minute or two when their service is slow…';
  Promise.all([background(name)].concat(ds.map(function(d){return series(iso,d,a,b).catch(function(){return {err:true,pts:[]}})}))).then(function(all){
   if(run!==RUN)return;
   var last=Math.max.apply(null,[a].concat(all.slice(1).map(function(s){return s.pts.length?s.pts[s.pts.length-1][0]:a})));
@@ -235,6 +235,10 @@ document.addEventListener('selectionchange',function(){var s=getSelection();if(s
  else{if(!SEL){$('status').textContent='First select some words in the report, then press Add link.';return}
   var u=prompt('Web address to link to (https://…)');if(!u||!/^https?:\/\//i.test(u))return;var s=getSelection();s.removeAllRanges();s.addRange(SEL);document.execCommand('createLink',false,u);SEL=null}}});
 $('report').addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a){e.preventDefault();window.open(a.href,'_blank','noopener')}});
+
+/* ---- the atlas can open this page on one country */
+window.addEventListener('message',function(e){var c=(e.data||{}).showIso;if(c&&ATLAS[c]){$('country').value=c;build()}});
+if(window.parent!==window)window.parent.postMessage({hello:1},'*');
 
 /* ---- a shared address rebuilds its report */
 (function(){var p=new URLSearchParams(location.hash.slice(1)),c=p.get('c');if(!c||!ATLAS[c])return;$('country').value=c;
