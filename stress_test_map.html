@@ -39,7 +39,8 @@ h3{margin:14px 0 4px;font-size:14px}
   <div><span class="kpi"><span class="muted">Debt, latest</span><br><span class="big" id="k0"></span></span>
        <span class="kpi"><span class="muted">Debt in year <span id="kh"></span>, baseline</span><br><span class="big" id="kb"></span></span>
        <span class="kpi"><span class="muted">Debt in year <span id="kh2"></span>, stressed</span><br><span class="big" id="ks"></span></span></div>
-  <div id="verdict" class="note"></div><div id="flags" class="note flag"></div>
+  <div id="verdict" class="note"></div><div id="flags" class="note flag"></div><div id="notes" class="note muted"></div>
+  <div id="proj">
   <div id="chart"></div>
   <h3>Primary balance needed to hold debt flat</h3><p class="note">Positive = surplus needed; negative = a deficit can be run and debt still stays flat.</p>
   <table><tr><td>Under baseline assumptions</td><td class="v" id="sb"></td></tr>
@@ -48,6 +49,7 @@ h3{margin:14px 0 4px;font-size:14px}
   <p class="note" id="sgap"></p>
   <h3>Year-by-year path (% of GDP)</h3>
   <table id="path"></table>
+  </div>
   <h3>Every country under the same shocks</h3>
   <p class="note">Ranked by debt in year <span id="kh3"></span> under the stress. Click a row to open that country.</p>
   <p class="note">† no IMF forecast, our estimate. * currency split assumed or missing. Countries whose debt figure is older than 2023 are not ranked.</p>
@@ -155,16 +157,18 @@ function show(){
   var yr = c.yrs, when = 'Debt ' + yr.d + ', primary balance ' + yr.pb + ', growth ' + yr.g + ', interest ' + yr.r + '. ';
   when += c.p ? 'Baseline: IMF forecast to ' + c.p[c.p.length-1][0] + '.' : 'No IMF forecast: baseline is our estimate from the last five years.';
   document.getElementById('src').textContent = when;
-  var flags = [];
-  if(c.old) flags.push('The latest debt figure is from ' + yr.d + ', too old to rank against other countries.');
-  if(c.fxd===undefined) flags.push('No government external debt figure, so the currency shock is missing here: the stressed line may be too low.');
-  else if(c.fxa) flags.push('Currency split not published: the currency shock uses an assumption (see How it works).');
-  if(c.p){ var prev=c.d, gap=0; for(var i=0;i<Math.min(H,c.p.length);i++){ var q=c.p[i]; var pl=prev*(1+q[5]/100)/(1+nomGrowth({g:q[3],pi:q[4]},0))-q[2]; gap+=q[1]-pl; prev=q[1]; } if(Math.abs(gap)>15) flags.push('The IMF forecast includes ' + fmt(Math.abs(gap),0) + ' points of GDP that deficits, interest and growth do not explain (for example asset use, exchange rates or write-offs). Read this country with care.'); }
-  document.getElementById('flags').innerHTML = flags.join('<br>');
+  var flags = [], notes = [];
+  if(c.old) flags.push('The latest debt figure is from ' + yr.d + ', too old to project from, so no five-year result is shown.');
+  else if(c.fxd===undefined) notes.push('No government external debt figure, so the currency shock is missing here: the stressed line may be too low.');
+  else if(c.fxa) notes.push('Currency split not published: the currency shock uses an assumption (see How it works).');
+  if(c.p && !c.old){ var prev=c.d, gap=0; for(var i=0;i<Math.min(H,c.p.length);i++){ var q=c.p[i]; var pl=prev*(1+q[5]/100)/(1+nomGrowth({g:q[3],pi:q[4]},0))-q[2]; gap+=q[1]-pl; prev=q[1]; } if(Math.abs(gap)>15) flags.push('The IMF forecast includes ' + fmt(Math.abs(gap),0) + ' points of GDP that deficits, interest and growth do not explain (for example asset use, exchange rates or write-offs). Read this country with care.'); }
+  document.getElementById('flags').innerHTML = flags.join('<br>'); document.getElementById('notes').innerHTML = notes.join('<br>');
+  document.getElementById('proj').style.display = c.old ? 'none' : '';
   document.getElementById('k0').textContent = fmt(c.d,0) + '%';
   document.getElementById('kh').textContent = H; document.getElementById('kh2').textContent = H; document.getElementById('kh3').textContent = H;
-  document.getElementById('kb').textContent = fmt(base[H],0) + '%';
-  document.getElementById('ks').textContent = fmt(st[H],0) + '%';
+  document.getElementById('kb').textContent = c.old ? '–' : fmt(base[H],0) + '%';
+  document.getElementById('ks').textContent = c.old ? '–' : fmt(st[H],0) + '%';
+  if(c.old){ document.getElementById('verdict').innerHTML = ''; ranking(s); return; }
   var rising = st[H] > st[H-1];
   var msg = 'Under the stress, debt in year ' + H + ' is ' + fmt(st[H] - base[H],0) + ' points of GDP higher than baseline. ';
   msg += rising ? '<span class="bad">It is still rising in the last year: the path has not stabilised.</span>' : '<span class="ok">It has levelled off or is falling by the last year.</span>';
