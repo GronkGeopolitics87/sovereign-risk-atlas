@@ -3,7 +3,9 @@
 <style>
 html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14202e;background:#fff}
 #top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 12px;background:#f3f5f8;border-bottom:1px solid #d8dee6;font-size:13px}
-.js-plotly-plot{direction:ltr}#langslot{margin-inline-start:auto;font-size:12px;position:sticky;inset-inline-end:0}#langslot select{font-size:12px;padding:3px 6px;border-radius:5px}
+.js-plotly-plot{direction:ltr}#langslot{margin-inline-start:auto;font-size:12px;position:sticky;inset-inline-end:0}#langslot select{font-size:12px;padding:3px 6px;border-radius:5px}.gl-on .geolayer,.gl-on>#cv,.gl-on>#zoom{visibility:hidden}.gl-c{position:absolute;z-index:1;cursor:grab;touch-action:pan-y}
+.gl-b{position:absolute;z-index:4;left:10px;top:10px;display:flex;gap:6px;direction:ltr}.gl-b button{border:1px solid #9aa7b6;background:#fff;border-radius:6px;padding:5px 11px;font:12.5px system-ui,sans-serif;cursor:pointer;color:#14202e;white-space:nowrap}.gl-b button:hover{background:#eef2f7}
+.gl-t{position:absolute;z-index:5;pointer-events:none;background:#14202e;color:#fff;padding:6px 10px;border-radius:6px;font:12.5px/1.4 system-ui,sans-serif;display:none;max-width:260px}
 .seg{display:inline-flex;border:1px solid #14202e;border-radius:7px;overflow:hidden}
 .seg button{border:0;background:#fff;color:#14202e;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:#14202e;color:#fff}.seg button:disabled{color:#a5aeb8;cursor:not-allowed}
@@ -3789,4 +3791,58 @@ window.onLang=function(){ document.title=T('Resources Data'); $('q').placeholder
 window.addEventListener('message',function(e){ var d=e.data||{}; if(d.showIso){ CTRY=d.showIso; panel(); } });
 SEL=RES.findIndex(function(r){return r.n==='Cobalt';}); list(); refresh(); initLang();
 $('map').on('plotly_click',function(e){ CTRY=e.points[0].location; panel(); $('panel').scrollTop=0; });
+
+function GLOBE(o){
+  var box=o.box, cv=document.createElement('canvas'), g=cv.getContext('2d'), bar=document.createElement('div'), tip=document.createElement('div'), D=Math.PI/180;
+  var C=[], col={}, lon=10, lat=18, z=1, W=0, H=0, R=1, dpr=1, on=false, spin=false, last=0, drag=null, moved=0, subs=false, shown=null, goal=null, want=false, seen=null, key='';
+  var tr=typeof T==='function'?T:function(s){ return s; }, keep=function(v){ try{ if(v===undefined) return localStorage.getItem('sva-map'); localStorage.setItem('sva-map',v); }catch(e){} return null; };
+  if(getComputedStyle(box).position==='static') box.style.position='relative';
+  cv.className='gl-c'; bar.className='gl-b'; tip.className='gl-t'; cv.setAttribute('role','img'); cv.setAttribute('aria-label',tr('World map as a globe'));
+  function btn(){ bar.innerHTML=on?'<button type="button" data-g="spin">'+tr(spin?'Stop':'Spin')+'</button><button type="button" data-g="flat">'+tr('Flat map')+'</button>':'<button type="button" data-g="globe">'+tr('Globe')+'</button>'; }
+  function size(){ var a=o.area?o.area():[0,0,box.clientWidth,box.clientHeight]; if(!a||a[2]<20||a[3]<20) return; if(a.join()+devicePixelRatio===key) return; key=a.join()+devicePixelRatio; W=a[2]; H=a[3]; dpr=window.devicePixelRatio||1; cv.style.left=a[0]+'px'; cv.style.top=a[1]+'px'; cv.style.width=W+'px'; cv.style.height=H+'px'; cv.width=W*dpr; cv.height=H*dpr; ask(); }
+  function ask(){ if(on&&!want){ want=true; requestAnimationFrame(frame); } }
+  function frame(t){ want=false; if(!on) return; var dt=Math.min(100,t-last); last=t;
+    if(spin){ lon-=dt*.011; if(lon<-180) lon+=360; }                    // the surface moves west to east, one turn in about 33 seconds
+    else if(goal){ var a=((goal[0]-lon+540)%360)-180, b=goal[1]-lat, f=1-Math.pow(.004,dt/1000); lon+=a*f; lat+=b*f; if(Math.abs(a)+Math.abs(b)<.4) goal=null; }
+    paint(); if(spin||goal) ask(); }
+  function paint(){ if(!W) return; R=Math.min(W,H)*.47*z; var cx=W/2, cy=H/2, a=lon*D, b=lat*D, ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b);
+    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H); g.beginPath(); g.arc(cx,cy,R,0,7); g.fillStyle='#e3edf6'; g.fill(); g.strokeStyle='#b9c7d6'; g.lineWidth=1; g.stroke(); g.lineJoin='round';
+    C.forEach(function(c){ c.p=null; if(c.sub&&(!col[c.id]||c.at3[0]*ca*cb+c.at3[1]*sa*cb+c.at3[2]*sb<-.35)) return; var p=new Path2D(), any=false; c.r.forEach(function(q){ var pts=[], vis=false, i, n=q.length, st=spin&&c.sub&&n>60?9:3;      // regions are drawn with a third of their points while turning
+        for(i=0;i<n;i+=st){ var u=q[i]*ca+q[i+1]*sa, x=q[i+1]*ca-q[i]*sa, y=q[i+2]*cb-u*sb, d=u*cb+q[i+2]*sb; if(d>=0) vis=true; else { var m=Math.sqrt(x*x+y*y)||1; x/=m; y/=m; } pts.push(cx+x*R,cy-y*R); }   // points behind the edge slide to the edge
+        if(!vis) return; any=true; p.moveTo(pts[0],pts[1]); for(i=2;i<pts.length;i+=2) p.lineTo(pts[i],pts[i+1]); p.closePath(); });
+      c.p=any?p:null; if(!any) return; g.fillStyle=col[c.id]||'#d5dae0'; g.fill(p,'evenodd'); g.strokeStyle=c.sub?g.fillStyle:'rgba(255,255,255,.85)'; g.lineWidth=.6; g.stroke(p); });
+    if(subs){ g.strokeStyle='rgba(255,255,255,.85)'; g.lineWidth=.6; C.forEach(function(c){ if(c.p&&!c.sub) g.stroke(c.p); }); }
+    var s=C.filter(function(c){ return c.p&&(c.id===shown||c.id===seen); }); g.strokeStyle='#14202e'; g.lineWidth=2; s.forEach(function(c){ g.stroke(c.p); }); }
+  function hit(x,y){ var dx=x-W/2, dy=y-H/2; if(dx*dx+dy*dy>R*R) return null; g.setTransform(1,0,0,1,0,0); for(var i=C.length-1;i>=0;i--) if(C[i].p&&g.isPointInPath(C[i].p,x,y,'evenodd')) return C[i].id; return null; }
+  function stop(){ if(!spin) return; spin=false; btn(); }
+  function show(v,turn){ on=v; spin=!!(v&&turn); box.classList.toggle('gl-on',v); cv.style.display=v?'':'none'; tip.style.display='none'; btn(); if(v){ last=performance.now(); shown=o.sel(); key=''; size(); ask(); } }
+  bar.onclick=function(e){ var b=e.target.closest('[data-g]'); if(!b) return; b=b.dataset.g; if(b==='flat'){ keep('flat'); show(false); } else if(b==='globe'){ keep('globe'); show(true,true); } else if(spin) stop(); else { spin=true; goal=null; last=performance.now(); btn(); ask(); } e.stopPropagation(); };
+  cv.onpointerdown=function(e){ stop(); goal=null; try{ cv.setPointerCapture(e.pointerId); }catch(x){} drag=[e.offsetX,e.offsetY]; moved=0; e.stopPropagation(); };
+  cv.onpointermove=function(e){ var x=e.offsetX, y=e.offsetY; if(drag){ var dx=x-drag[0], dy=y-drag[1]; moved+=Math.abs(dx)+Math.abs(dy); if(moved>5){ lon-=dx/R/D; lat=Math.max(-85,Math.min(85,lat+dy/R/D)); cv.style.cursor='grabbing'; tip.style.display='none'; ask(); } drag=[x,y]; return; }
+    if(spin||e.pointerType==='touch') return; var c=hit(x,y); if(c!==seen){ seen=c; ask(); } cv.style.cursor=c?'pointer':'grab'; var h=c&&o.tip(c); if(!h){ tip.style.display='none'; return; } tip.innerHTML=h; tip.style.display='block'; tip.style.left=Math.max(0,Math.min(cv.offsetLeft+x+14,box.clientWidth-tip.offsetWidth-6))+'px'; tip.style.top=Math.max(0,Math.min(cv.offsetTop+y+14,box.clientHeight-tip.offsetHeight-6))+'px'; };
+  cv.onpointerup=function(e){ var d=drag; drag=null; cv.style.cursor='grab'; if(!d||moved>5) return; var c=hit(e.offsetX,e.offsetY); if(c){ shown=c; o.pick(c); ask(); } };
+  cv.onpointercancel=function(){ drag=null; }; cv.onpointerleave=function(){ seen=null; tip.style.display='none'; ask(); };
+  cv.addEventListener('wheel',function(e){ if(spin) return; e.preventDefault(); z=Math.max(1,Math.min(6,z*Math.pow(1.0018,-e.deltaY))); ask(); },{passive:false});
+  function watch(){ if(!on) return; size(); var c=o.colors(), k=JSON.stringify(c); if(k!==watch.k){ watch.k=k; col=c; ask(); }
+    if(o.flat&&o.flat(shown)){ show(false); return; }
+    var s=o.sel(); if(s!==shown){ shown=s; ask(); if(s){ stop(); var q=C.filter(function(x){ return x.id===s; })[0]; if(q) goal=q.at; } } }      // chosen in a list or the search box: turn to it
+  fetch('https://cdn.plot.ly/un/world_110m.json').then(function(r){ return r.json(); }).then(function(t){ var s=t.transform.scale, q=t.transform.translate;
+    var A=t.arcs.map(function(a){ var x=0,y=0; return a.map(function(d){ x+=d[0]; y+=d[1]; return [x*s[0]+q[0],y*s[1]+q[1]]; }); });
+    t.objects.countries.geometries.forEach(function(c){ if(!c.arcs) return; var best=0, at=[0,0], rr=[]; (c.type==='Polygon'?[c.arcs]:c.arcs).forEach(function(P){ P.forEach(function(K){ var v=[], n=0, X=0, Y=0, Z=0;
+        K.forEach(function(i){ var a=i<0?A[~i].slice().reverse():A[i]; a.forEach(function(p,j){ if(v.length&&!j) return; var l=p[0]*D, f=p[1]*D, x=Math.cos(f)*Math.cos(l), y=Math.cos(f)*Math.sin(l), w=Math.sin(f); v.push(x,y,w); X+=x; Y+=y; Z+=w; n++; }); });
+        rr.push(v); if(n>best){ best=n; at=[Math.atan2(Y,X)/D,Math.max(-60,Math.min(60,Math.atan2(Z,Math.sqrt(X*X+Y*Y))/D))]; } }); }); C.push({id:c.id,r:rr,at:at,p:null}); });
+    if(o.shapes) o.shapes().forEach(function(q){ var X=0, Y=0, Z=0, n=0, rr=q[1].map(function(r){ var v=[]; for(var i=0;i<r.length;i+=2){ var l=r[i]*D, f=r[i+1]*D, x=Math.cos(f)*Math.cos(l), y=Math.cos(f)*Math.sin(l), w=Math.sin(f); v.push(x,y,w); X+=x; Y+=y; Z+=w; n++; } return v; }); var m=Math.sqrt(X*X+Y*Y+Z*Z)||1; subs=true; C.push({id:q[0],r:rr,sub:true,at3:[X/m,Y/m,Z/m],at:[Math.atan2(Y,X)/D,Math.asin(Z/m)/D],p:null}); });
+    box.appendChild(cv); box.appendChild(bar); box.appendChild(tip); shown=o.sel();
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    show(keep()!=='flat'&&!calm&&!(o.flat&&o.flat(null)),!shown); shown=null; watch(); setInterval(watch,300);
+    if(window.ResizeObserver) new ResizeObserver(size).observe(box);
+  }).catch(function(){});
+}
+// the settings for a Plotly map: colours are read from the shapes it has drawn, the hover text from its data
+function GLOBE_PLOTLY(gd,pick,sel){ var each=function(f){ gd.querySelectorAll('.choroplethlocation').forEach(function(e){ var d=e.__data__; if(d&&d.loc) f(d,e); }); };
+  GLOBE({box:gd,pick:pick,sel:sel,colors:function(){ var m={}; each(function(d,e){ m[d.loc]=e.style.fill||e.getAttribute('fill'); }); return m; },
+    tip:function(c){ var h=null; (gd._fullData||[]).forEach(function(t){ if(t.type!=='choropleth'||t.visible!==true) return; var i=Array.prototype.indexOf.call(t.locations,c); if(i>=0&&t.text&&typeof t.text!=='string'&&t.text[i]) h=t.text[i]; }); return h; },
+    area:function(){ var L=gd._fullLayout; if(!L||!L._size||!L.geo) return null; var s=L._size, d=L.geo.domain; return [s.l+d.x[0]*s.w,s.t+(1-d.y[1])*s.h,(d.x[1]-d.x[0])*s.w,(d.y[1]-d.y[0])*s.h]; }}); }
+
+GLOBE_PLOTLY($('map'),function(c){ CTRY=c; panel(); $('panel').scrollTop=0; },function(){ return CTRY; });
 </script><script>if(window.parent===window){var a=document.createElement('a');a.href='./#res';a.textContent='← Sovereign Risk Atlas';a.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99;background:#14202e;color:#fff;padding:9px 14px;border-radius:8px;font:600 14px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);}</script></body></html>
