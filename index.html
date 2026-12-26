@@ -109,7 +109,7 @@ function show(k, inner){
   if(["country", "debt", "res", "pov", "home", "ind", "inno", "biz", "food", "imp", "score", "stress", "report", "retire", "corp", "econ"].indexOf(k)<0){ location[arguments[2]?'replace':'assign']('https://gronkgeopolitics87.github.io/wars-atlas/#'+k+(PENDING?'/'+PENDING:'')+(inner?'@'+inner:'')); return; }
   var quiet = arguments[2];
   CUR = k; ST.style.display = 'none'; fr.style.display = 'block';
-  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ var u = MAPS[i].file + '?v=1798210022' + (inner ? '#'+inner : ''); try{ fr.contentWindow.location.replace(u); }catch(e){ fr.src = u; } } }
+  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ var u = MAPS[i].file + '?v=1798292482' + (inner ? '#'+inner : ''); try{ fr.contentWindow.location.replace(u); }catch(e){ fr.src = u; } } }
   sel.value = k;
   addr('#'+k+(inner ? '@'+inner : (k==='country' && PENDING ? '/'+PENDING : '')), quiet);
 }
@@ -198,4 +198,4 @@ E('ac-f').onsubmit=function(e){ e.preventDefault(); var t='';
   if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'ask-claude',title:'Ask Claude button',event:true}); };
 })();
 </script>
-<script>window.goatcounter={no_onload:true};(function(){var last="";setInterval(function(){var p="/"+location.hash.slice(1).split("@")[0];if(p!==last&&window.goatcounter&&goatcounter.count){last=p;goatcounter.count({path:p,title:p});}},1500);})();</script><script data-goatcounter="https://sovereignriskatlas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
+<script>window.goatcounter={no_onload:true};(function(){var last="";setInterval(function(){var p="/"+location.hash.slice(1).split("@")[0];if(p!==last&&window.goatcounter&&goatcounter.count){last=p;goatcounter.count({path:p,title:p});}},1500);})();</script><script data-goatcounter="https://sovereignriskatlas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script defer src="lib/auto.js?v=68feb800a6"></script></body></html>
