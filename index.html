@@ -125,7 +125,7 @@ function show(k, inner){
   var quiet = arguments[2];
   if(arguments[3]) PENDING = arguments[3];
   document.body.classList.remove('home'); CUR = k; ST.style.display = 'none'; fr.style.display = 'block';
-  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ var u = MAPS[i].file + '?v=1798375036' + (inner ? '#'+inner : ''); try{ fr.contentWindow.location.replace(u); }catch(e){ fr.src = u; } } }
+  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ var u = MAPS[i].file + '?v=1798376431' + (inner ? '#'+inner : ''); try{ fr.contentWindow.location.replace(u); }catch(e){ fr.src = u; } } }
   sel.value = k;
   addr('#'+k+(inner ? '@'+inner : (k==='country' && PENDING ? '/'+PENDING : '')), quiet);
 }
@@ -276,4 +276,4 @@ E('ac-f').onsubmit=function(e){ e.preventDefault(); var t='';
   if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'ask-claude',title:'Ask Claude button',event:true}); };
 })();
 </script>
-<script>window.goatcounter={no_onload:true};(function(){var last="";setInterval(function(){var p="/"+location.hash.slice(1).split("@")[0];if(p!==last&&window.goatcounter&&goatcounter.count){last=p;goatcounter.count({path:p,title:p});}},1500);})();</script><script data-goatcounter="https://sovereignriskatlas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script defer src="lib/auto.js?v=a4bb75755c"></script></body></html>
+<script>window.goatcounter={no_onload:true};(function(){var last="";setInterval(function(){var p="/"+location.hash.slice(1).split("@")[0];if(p!==last&&window.goatcounter&&goatcounter.count){last=p;goatcounter.count({path:p,title:p});}},1500);})();</script><script data-goatcounter="https://sovereignriskatlas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script defer src="lib/auto.js?v=56c918d3ee"></script></body></html>
