@@ -131,7 +131,7 @@ function show(k, inner){
   var quiet = arguments[2];
   if(arguments[3]) PENDING = arguments[3];
   document.body.classList.remove('home'); CUR = k; ST.style.display = 'none'; fr.style.display = 'block';
-  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ var u = MAPS[i].file + '?v=1798721179' + (inner ? '#'+inner : ''); try{ fr.contentWindow.location.replace(u); }catch(e){ fr.src = u; } } }
+  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ var u = MAPS[i].file + '?v=1798722093' + (inner ? '#'+inner : ''); try{ fr.contentWindow.location.replace(u); }catch(e){ fr.src = u; } } }
   sel.value = k;
   addr('#'+k+(inner ? '@'+inner : (PENDING ? '/'+PENDING : '')), quiet);
   SUB = inner ? null : PENDING;
@@ -268,8 +268,8 @@ fromAddress();
 #ac.on{display:block}#ac h2{font-size:17px;margin:0 30px 6px 0}#ac p{margin:0 0 10px;color:#4d5966}#ac textarea{width:100%;box-sizing:border-box;height:84px;font:16px/1.35 system-ui,sans-serif;border:1px solid #9aa7b6;border-radius:8px;padding:8px 10px;resize:vertical}
 #ac-go{display:block;width:100%;margin-top:8px;border:0;border-radius:8px;background:#b4552f;color:#fff;font:600 15px system-ui,sans-serif;padding:11px;cursor:pointer}#ac-x{position:absolute;top:8px;inset-inline-end:10px;border:0;background:none;font-size:22px;cursor:pointer;color:inherit;padding:4px 8px}#ac-e{display:block;margin-top:12px;color:#1a5fb4}#ac small{display:block;margin-top:8px;color:#4d5966;font-size:12.5px}
 </style>
-<button id="ac-b">✦ Ask Claude</button>
-<section id="ac" aria-label="Ask Claude"><button id="ac-x" aria-label="Close">×</button><h2>Ask Claude</h2><p>Ask about what's on screen. Claude opens in a new tab, and you sign in with <b>your own account</b>.</p><form id="ac-f"><textarea id="ac-t" required maxlength="1000" placeholder="What should I know about this country?" aria-label="Your question"></textarea><button id="ac-go">Open in Claude ↗</button></form><small id="ac-n">Claude is an AI and can make mistakes.</small></section>
+<button id="ac-b">✦ Ask AI</button>
+<section id="ac" aria-label="Ask AI"><button id="ac-x" aria-label="Close">×</button><h2>Ask AI</h2><p>Ask about what's on screen. claude.ai opens in a new tab, and you sign in with <b>your own account</b>.</p><form id="ac-f"><textarea id="ac-t" required maxlength="1000" placeholder="What should I know about this country?" aria-label="Your question"></textarea><button id="ac-go">Open AI chat ↗</button></form><small id="ac-n">AI can make mistakes.</small></section>
 <script>
 (function(){
 // Nothing is sent from this site: the button opens claude.ai, where the visitor signs in and uses their own account.
@@ -282,8 +282,8 @@ E('ac-f').onsubmit=function(e){ e.preventDefault(); var t='';
   var q=E('ac-t').value.trim()+'\n\n---\nI am looking at the Sovereign Risk Atlas, page "'+sel.options[sel.selectedIndex].textContent+'": '+location.href.split('?')[0].split('#')[0]+location.hash+'\nUse the page text below where it helps. Say which facts come from it and which are your own knowledge.\n\n'+t;
   try{ navigator.clipboard.writeText(q).catch(function(){}); }catch(x){}
   window.open('https://claude.ai/new?q='+encodeURIComponent(q),'_blank','noopener');
-  E('ac-n').textContent='Claude opened in a new tab. If its box is empty, paste: your question is already copied.';
+  E('ac-n').textContent='Opened in a new tab. If the box is empty, paste: your question is already copied.';
   if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'ask-claude',title:'Ask Claude button',event:true}); };
 })();
 </script>
-<script>window.goatcounter={no_onload:true};(function(){var last="";setInterval(function(){var p="/"+location.hash.slice(1).split("@")[0];if(p!==last&&window.goatcounter&&goatcounter.count){last=p;goatcounter.count({path:p,title:p});}},1500);})();</script><script data-goatcounter="https://sovereignriskatlas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script defer src="lib/auto.js?v=4ad97f0ec9"></script></body></html>
+<script>window.goatcounter={no_onload:true};(function(){var last="";setInterval(function(){var p="/"+location.hash.slice(1).split("@")[0];if(p!==last&&window.goatcounter&&goatcounter.count){last=p;goatcounter.count({path:p,title:p});}},1500);})();</script><script data-goatcounter="https://sovereignriskatlas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script defer src="lib/auto.js?v=09ba6bb680"></script></body></html>
