@@ -131,7 +131,7 @@ function show(k, inner){
   var quiet = arguments[2];
   if(arguments[3]) PENDING = arguments[3];
   document.body.classList.remove('home'); CUR = k; ST.style.display = 'none'; fr.style.display = 'block';
-  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ var u = MAPS[i].file + '?v=1798722093' + (inner ? '#'+inner : ''); try{ fr.contentWindow.location.replace(u); }catch(e){ fr.src = u; } } }
+  for(var i=0;i<MAPS.length;i++){ if(MAPS[i].key===k){ var u = MAPS[i].file + '?v=1798816682' + (inner ? '#'+inner : ''); try{ fr.contentWindow.location.replace(u); }catch(e){ fr.src = u; } } }
   sel.value = k;
   addr('#'+k+(inner ? '@'+inner : (PENDING ? '/'+PENDING : '')), quiet);
   SUB = inner ? null : PENDING;
